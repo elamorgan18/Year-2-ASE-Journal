@@ -55,7 +55,7 @@
           <label for="confidence" class="form-label">Confidence</label>
           <select th:field="*{confidence}" class="form-select" id="confidence" required>
             <option value="" disabled selected>Select your confidence</option>
-            <option th:each="c : ${confidences}" th:value="${c}" th:text="${c}"></option>
+            <option th:each="c : ${confidences}" th:value="${c}" th:text="${c.description}"></option>
           </select>
         </div>
 
