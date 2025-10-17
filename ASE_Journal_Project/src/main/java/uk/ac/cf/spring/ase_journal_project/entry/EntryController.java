@@ -3,6 +3,8 @@ package uk.ac.cf.spring.ase_journal_project.entry;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class EntryController {
@@ -20,5 +22,11 @@ public class EntryController {
         model.addAttribute("weeks", WeekEnum.values());
         model.addAttribute("confidences", ConfidenceEnum.values());
         return "entry/create-entry";
+    }
+
+    @PostMapping("/create-entry")
+    public String createEntry(@ModelAttribute Entry entry) {
+        entryService.addEntry(entry);
+        return "redirect:/journal";
     }
 }
