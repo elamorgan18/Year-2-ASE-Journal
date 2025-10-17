@@ -1,15 +1,73 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <title>Create Entry</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <meta charset="UTF-8">
+  <title>Create Journal Entry</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-<div class="container">
-  <h1>Create New Entry</h1>
+
+<body class="bg-light">
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title mb-4 text-center">ASE New Journal Entry</h2>
+
+      <form th:action="@{/create-entry}" th:object="${entry}" method="post">
 
 
-  <a href="/journal" class="back-link">Back to Home</a>
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" th:field="*{title}" class="form-control" id="title" placeholder="Enter a title" required>
+        </div>
+
+
+        <div class="mb-3">
+          <label for="module" class="form-label">Module</label>
+          <select th:field="*{module}" class="form-select" id="module" required>
+            <option value="" disabled selected>Select a module</option>
+            <option th:each="m : ${modules}" th:value="${m}" th:text="${m}"></option>
+          </select>
+        </div>
+
+
+        <div class="mb-3">
+          <label for="week" class="form-label">Week</label>
+          <select th:field="*{week}" class="form-select" id="week" required>
+            <option value="" disabled selected>Select a week</option>
+            <option th:each="w : ${weeks}" th:value="${w}" th:text="${w}"></option>
+          </select>
+        </div>
+
+
+        <div class="mb-3">
+          <label for="content" class="form-label">Content</label>
+          <textarea th:field="*{content}" class="form-control" id="content" rows="5" placeholder="Write your reflection..." required></textarea>
+        </div>
+
+
+        <div class="mb-3">
+          <label for="dateCreated" class="form-label">Date Created</label>
+          <input type="datetime-local" th:field="*{dateCreated}" class="form-control" id="dateCreated">
+        </div>
+
+
+        <div class="mb-3">
+          <label for="confidence" class="form-label">Confidence</label>
+          <select th:field="*{confidence}" class="form-select" id="confidence" required>
+            <option value="" disabled selected>Select your confidence</option>
+            <option th:each="c : ${confidences}" th:value="${c}" th:text="${c}"></option>
+          </select>
+        </div>
+
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary">Save Entry</button>
+          <a th:href="@{/journal}" class="btn btn-secondary">Cancel</a>
+        </div>
+
+      </form>
+    </div>
+  </div>
 </div>
 </body>
 </html>
