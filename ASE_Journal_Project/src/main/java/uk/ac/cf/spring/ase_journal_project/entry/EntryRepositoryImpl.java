@@ -1,7 +1,59 @@
 package uk.ac.cf.spring.ase_journal_project.entry;
 
 import org.springframework.stereotype.Repository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Repository
 public class EntryRepositoryImpl implements EntryRepository {
+
+    private final JdbcTemplate jdbc;
+    private RowMapper<Entry> entryMapper;
+
+    public EntryRepositoryImpl(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+        setEntryMapper();
+    }
+
+    private void setEntryMapper() {
+        entryMapper = (ResultSet rs, int i) -> {
+            Entry entry = new Entry();
+            entry.setId(rs.getLong("id"));
+            entry.setTitle(rs.getString("title"));
+            entry.setModule(ModuleEnum.valueOf(rs.getString("module")));
+            entry.setWeek(WeekEnum.valueOf(rs.getString("week")));
+            entry.setContent(rs.getString("content"));
+            entry.setDateCreated(rs.getTimestamp("date_created").toLocalDateTime());
+            entry.setConfidence(ConfidenceEnum.valueOf(rs.getString("confidence")));
+            return entry;
+        };
+    }
+
+    @Override
+    public void save(Entry entry) {
+        String sql = """
+            INSERT INTO entry (title, module, week, content, date_created, confidence)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """;
+        jdbc.update(sql,
+                entry.getTitle(),
+                entry.getModule().name(),
+                entry.getWeek().name(),
+                entry.getContent(),
+                LocalDateTime.now(),
+                entry.getConfidence().name());
+    }
+
+    @Override
+    public List<Entry> findAll() {
+        String sql = "SELECT * FROM entry ORDER BY date_created DESC";
+        return jdbc.query(sql, entryMapper);
+    }
 }
+
