@@ -25,7 +25,7 @@
           <label for="module" class="form-label">Module</label>
           <select th:field="*{module}" class="form-select" id="module" required>
             <option value="" disabled selected>Select a module</option>
-            <option th:each="m : ${modules}" th:value="${m}" th:text="${m}"></option>
+            <option th:each="m : ${modules}" th:value="${m}" th:text="${m.description}"></option>
           </select>
         </div>
 
@@ -34,7 +34,7 @@
           <label for="week" class="form-label">Week</label>
           <select th:field="*{week}" class="form-select" id="week" required>
             <option value="" disabled selected>Select a week</option>
-            <option th:each="w : ${weeks}" th:value="${w}" th:text="${w}"></option>
+            <option th:each="w : ${weeks}" th:value="${w}" th:text="${w.description}"></option>
           </select>
         </div>
 
