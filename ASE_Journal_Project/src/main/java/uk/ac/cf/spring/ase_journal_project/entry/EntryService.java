@@ -1,4 +1,5 @@
 package uk.ac.cf.spring.ase_journal_project.entry;
 
-public class EntryService {
+
+public interface EntryService {
 }
