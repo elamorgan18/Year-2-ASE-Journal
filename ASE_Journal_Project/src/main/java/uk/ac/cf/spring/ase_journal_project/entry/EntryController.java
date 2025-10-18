@@ -29,7 +29,7 @@ public class EntryController {
     @PostMapping("/create-entry")
     public String createEntry(@Valid @ModelAttribute("entry") Entry entry, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
-            System.out.println("❌ Validation failed!");
+            System.out.println("Validation failed!"); // just checking
             model.addAttribute("modules", ModuleEnum.values());
             model.addAttribute("weeks", WeekEnum.values());
             model.addAttribute("confidences", ConfidenceEnum.values());

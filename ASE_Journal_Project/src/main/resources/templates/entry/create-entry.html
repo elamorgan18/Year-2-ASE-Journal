@@ -25,7 +25,7 @@
         <div class="mb-3">
           <label for="module" class="form-label">Module</label>
           <select th:field="*{module}" class="form-select" id="module" required>
-            <option value="" disabled selected>Select a module</option>
+            <option th:value="''" th:selected="${entry.module == null}">-- Select a module --</option>
             <option th:each="m : ${modules}" th:value="${m}" th:text="${m.description}"></option>
           </select>
           <div class="text-danger" th:if="${#fields.hasErrors('module')}" th:errors="*{module}"></div>
@@ -35,7 +35,7 @@
         <div class="mb-3">
           <label for="week" class="form-label">Week</label>
           <select th:field="*{week}" class="form-select" id="week" required>
-            <option value="" disabled selected>Select a week</option>
+            <option th:value="''" th:selected="${entry.week == null}">-- Select a week --</option>
             <option th:each="w : ${weeks}" th:value="${w}" th:text="${w.description}"></option>
           </select>
           <div class="text-danger" th:if="${#fields.hasErrors('week')}" th:errors="*{week}"></div>
@@ -58,7 +58,7 @@
         <div class="mb-3">
           <label for="confidence" class="form-label">Confidence</label>
           <select th:field="*{confidence}" class="form-select" id="confidence" required>
-            <option value="" disabled selected>Select your confidence</option>
+            <option th:value="''" th:selected="${entry.confidence == null}">-- Select your confidence level --</option>
             <option th:each="c : ${confidences}" th:value="${c}" th:text="${c.description}"></option>
           </select>
           <div class="text-danger" th:if="${#fields.hasErrors('confidence')}" th:errors="*{confidence}"></div>
