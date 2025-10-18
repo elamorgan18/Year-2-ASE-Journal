@@ -1,15 +1,32 @@
 package uk.ac.cf.spring.ase_journal_project.entry;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 import java.time.LocalDateTime;
 
 public class Entry {
 
     private Long id;
+
+    @NotBlank(message ="{entry.title.required}")
+    @Size(max = 60, message = "{entry.title.size}")
     private String title;
+
+    @NotNull(message = "{entry.module.required}")
     private ModuleEnum module;
+
+    @NotNull(message = "{entry.week.required}")
     private WeekEnum week;
+
+    @NotBlank(message = "{entry.content.required}")
+    @Size(max = 2000, message = "{entry.content.size}")
     private String content;
+
     private LocalDateTime dateCreated = LocalDateTime.now();
+
+    @NotNull(message = "{entry.confidence.required}")
     private ConfidenceEnum confidence;
 
     //ID's

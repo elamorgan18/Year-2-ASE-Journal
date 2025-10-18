@@ -12,12 +12,13 @@
     <div class="card-body">
       <h2 class="card-title mb-4 text-center">ASE New Journal Entry</h2>
 
-      <form th:action="@{/create-entry}" th:object="${entry}" method="post">
+      <form th:action="@{/create-entry}" th:object="${entry}" method="post" novalidate>
 
 
         <div class="mb-3">
           <label for="title" class="form-label">Title</label>
           <input type="text" th:field="*{title}" class="form-control" id="title" placeholder="Enter a title" required>
+          <div class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
         </div>
 
 
@@ -27,6 +28,7 @@
             <option value="" disabled selected>Select a module</option>
             <option th:each="m : ${modules}" th:value="${m}" th:text="${m.description}"></option>
           </select>
+          <div class="text-danger" th:if="${#fields.hasErrors('module')}" th:errors="*{module}"></div>
         </div>
 
 
@@ -36,12 +38,14 @@
             <option value="" disabled selected>Select a week</option>
             <option th:each="w : ${weeks}" th:value="${w}" th:text="${w.description}"></option>
           </select>
+          <div class="text-danger" th:if="${#fields.hasErrors('week')}" th:errors="*{week}"></div>
         </div>
 
 
         <div class="mb-3">
           <label for="content" class="form-label">Content</label>
           <textarea th:field="*{content}" class="form-control" id="content" rows="5" placeholder="Write your reflection..." required></textarea>
+          <div class="text-danger" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></div>
         </div>
 
 
@@ -57,6 +61,7 @@
             <option value="" disabled selected>Select your confidence</option>
             <option th:each="c : ${confidences}" th:value="${c}" th:text="${c.description}"></option>
           </select>
+          <div class="text-danger" th:if="${#fields.hasErrors('confidence')}" th:errors="*{confidence}"></div>
         </div>
 
 
