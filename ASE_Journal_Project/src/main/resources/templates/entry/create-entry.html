@@ -48,13 +48,6 @@
           <div class="text-danger" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></div>
         </div>
 
-
-        <div class="mb-3">
-          <label for="dateCreated" class="form-label">Date Created</label>
-          <input type="datetime-local" th:field="*{dateCreated}" class="form-control" id="dateCreated">
-        </div>
-
-
         <div class="mb-3">
           <label for="confidence" class="form-label">Confidence</label>
           <select th:field="*{confidence}" class="form-select" id="confidence" required>

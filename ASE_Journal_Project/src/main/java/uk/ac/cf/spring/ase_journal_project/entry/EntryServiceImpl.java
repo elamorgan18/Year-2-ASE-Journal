@@ -2,6 +2,7 @@ package uk.ac.cf.spring.ase_journal_project.entry;
 
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -13,8 +14,11 @@ public class EntryServiceImpl implements EntryService {
         this.entryRepository = entryRepository;
     }
 
-    // calling the repository add entry method
+    // calling the repository add entry method and setting date it was created
     public void addEntry(Entry entry) {
+        if (entry.getDateCreated() == null) {
+            entry.setDateCreated(LocalDateTime.now());
+        }
         entryRepository.save(entry);
     }
 
