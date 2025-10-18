@@ -1,0 +1,112 @@
+
+body {
+    background: linear-gradient(135deg, #eef2ff, #e6fffa);
+    font-family: "Segoe UI", sans-serif;
+    color: #333;
+    min-height: 100vh;
+    padding-top: 40px;
+}
+
+.container {
+    max-width: 800px;
+}
+
+.card {
+    border: none;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.card-title {
+    color: #4b0082;
+    font-weight: 600;
+    text-align: center;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #333;
+}
+
+.form-control,
+.form-select {
+    border-radius: 0.5rem;
+    border: 1px solid #d0d0d0;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #4b0082;
+    box-shadow: 0 0 0 0.2rem rgba(75, 0, 130, 0.1);
+}
+
+.btn-primary {
+    background-color: #4b0082;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #370060;
+}
+
+.btn-secondary {
+    background-color: #20c997;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.6rem 1.2rem;
+}
+
+.btn-secondary:hover {
+    background-color: #17a589;
+}
+
+.text-danger {
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+.entry-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.entry-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.entry-card:hover {
+    transform: translateY(-4px);
+}
+
+.entry-title {
+    color: #4b0082;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.entry-meta {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.entry-content {
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.5;
+}
