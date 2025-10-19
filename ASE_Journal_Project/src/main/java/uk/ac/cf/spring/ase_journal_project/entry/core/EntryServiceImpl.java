@@ -1,6 +1,7 @@
-package uk.ac.cf.spring.ase_journal_project.entry;
+package uk.ac.cf.spring.ase_journal_project.entry.core;
 
 import org.springframework.stereotype.Service;
+import uk.ac.cf.spring.ase_journal_project.entry.Entry;
 
 import java.time.LocalDateTime;
 import java.util.List;

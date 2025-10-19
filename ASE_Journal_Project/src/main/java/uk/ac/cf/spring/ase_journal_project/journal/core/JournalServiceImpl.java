@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.ase_journal_project.journal;
+package uk.ac.cf.spring.ase_journal_project.journal.core;
 
 import org.springframework.stereotype.Service;
 

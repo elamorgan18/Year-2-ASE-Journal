@@ -1,12 +1,15 @@
-package uk.ac.cf.spring.ase_journal_project.entry;
+package uk.ac.cf.spring.ase_journal_project.entry.driven;
 
 import org.springframework.stereotype.Repository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
+import uk.ac.cf.spring.ase_journal_project.entry.Entry;
+import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
+import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
+import uk.ac.cf.spring.ase_journal_project.entry.core.EntryRepository;
 
 import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.List;
 
