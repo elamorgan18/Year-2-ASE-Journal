@@ -1,0 +1,119 @@
+package uk.ac.cf.spring.ase_journal_project.entry_tests.validation;
+
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validator;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
+import uk.ac.cf.spring.ase_journal_project.entry.Entry;
+import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
+import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
+
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+@SpringBootTest
+public class EntryValidationMessagesTests {
+
+    @Autowired
+    private Validator validator;
+
+    // Testing missing title with everything else entered
+    @Test
+    void testMissingTitleTriggersResolvedMessage() {
+        Entry entry = new Entry();
+        entry.setTitle("");
+        entry.setModule(ModuleEnum.CYBER_SECURITY);
+        entry.setWeek(WeekEnum.WEEK_2);
+        entry.setContent("Valid content");
+        entry.setConfidence(ConfidenceEnum.HIGH);
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+
+        assertFalse(violations.isEmpty());
+
+        violations.forEach(v -> System.out.println(v.getPropertyPath() + ": " + v.getMessage()));
+
+        assertTrue(violations.stream()
+                .anyMatch(v -> v.getMessage().equals("Title is required")));
+    }
+
+    //Testing every validation - using a helper to create valid entry
+
+    private Entry validEntry() {
+        Entry entry = new Entry();
+        entry.setTitle("Valid Title");
+        entry.setModule(ModuleEnum.CYBER_SECURITY);
+        entry.setWeek(WeekEnum.WEEK_2);
+        entry.setContent("Valid content");
+        entry.setConfidence(ConfidenceEnum.HIGH);
+        return entry;
+    }
+
+
+    //Title too long
+    @Test
+    void testTitleTooLong() {
+        Entry entry = validEntry();
+        entry.setTitle("A".repeat(51));
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Title cannot exceed 50 characters")));
+    }
+
+    //Missing module
+    @Test
+    void testMissingModule() {
+        Entry entry = validEntry();
+        entry.setModule(null);
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Module selection is required")));
+    }
+
+    //Missing Week
+    @Test
+    void testMissingWeek() {
+        Entry entry = validEntry();
+        entry.setWeek(null);
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Week selection is required")));
+    }
+
+    // Missing content
+    @Test
+    void testMissingContent() {
+        Entry entry = validEntry();
+        entry.setContent("");
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Content cannot be empty")));
+    }
+
+    // Content too long
+    @Test
+    void testContentTooLong() {
+        Entry entry = validEntry();
+        entry.setContent("A".repeat(2001));
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Content cannot exceed 2000 characters")));
+    }
+
+    //Missing confidence
+    @Test
+    void testMissingConfidence() {
+        Entry entry = validEntry();
+        entry.setConfidence(null);
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Please select your confidence level for this entry")));
+    }
+
+
+
+}

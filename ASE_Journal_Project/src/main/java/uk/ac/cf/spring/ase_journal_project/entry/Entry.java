@@ -11,7 +11,7 @@ public class Entry {
     private Long id;
 
     @NotBlank(message ="{entry.title.required}")
-    @Size(max = 60, message = "{entry.title.size}")
+    @Size(max = 50, message = "{entry.title.size}")
     private String title;
 
     @NotNull(message = "{entry.module.required}")
