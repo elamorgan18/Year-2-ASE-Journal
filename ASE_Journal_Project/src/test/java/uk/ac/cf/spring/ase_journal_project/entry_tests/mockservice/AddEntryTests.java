@@ -18,6 +18,8 @@ import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.mockito.Mockito.never;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -48,6 +50,27 @@ public class AddEntryTests {
         // check redirecting
         String redirectedUrl = result.getResponse().getRedirectedUrl();
         assertTrue(redirectedUrl.contains("/journal"));
+
+    }
+
+    @Test
+    public void shouldNotCallServiceWhenValidationFails() throws Exception {
+        MvcResult result = mvc
+                .perform(post("/create-entry")
+                        .param("title", "") // no title given
+                        .param("module", ModuleEnum.CYBER_SECURITY.name())
+                        .param("week", WeekEnum.WEEK_2.name())
+                        .param("content", "I was taught not to trust Cookies on the train's wifi!")
+                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                .andDo(print())
+                .andExpect(status().isOk()) // form re-rendered
+                .andExpect(view().name("entry/create-entry")) // same view returned
+                .andReturn();
+
+        // verify that service was not called
+        verify(entryService, never()).addEntry(org.mockito.ArgumentMatchers.any(Entry.class));
+        String content = result.getResponse().getContentAsString();
+        assertTrue(content.contains("Title is required"));
 
     }
 }

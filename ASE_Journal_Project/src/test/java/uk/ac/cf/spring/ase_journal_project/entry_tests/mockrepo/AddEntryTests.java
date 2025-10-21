@@ -26,7 +26,8 @@ public class AddEntryTests {
     @MockitoBean
     private EntryRepositoryImpl entryRepositoryImpl;
 
-// Test that the entry gets saved if all conditions are okay
+
+    // Test that the entry gets saved if all conditions are okay
     @Test
     public void testAddEntry() throws Exception {
 
