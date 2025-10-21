@@ -7,7 +7,6 @@ import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.Entry;
 import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
-import uk.ac.cf.spring.ase_journal_project.entry.core.EntryService;
 import uk.ac.cf.spring.ase_journal_project.entry.core.EntryServiceImpl;
 
 import java.util.List;
@@ -47,5 +46,29 @@ public class AddEntryTests {
         List<Entry> entriesAfter = entryServiceImpl.getAllEntries();
         assertEquals(10, entriesAfter.size());
     }
+
+    @Test
+    public void shouldStillHaveNineEntriesIfSaveFails() {
+
+        List<Entry> initialEntries = entryServiceImpl.getAllEntries();
+        assertEquals(9, initialEntries.size());
+
+        // invalid because no title given
+        Entry invalidEntry = new Entry();
+        invalidEntry.setModule(ModuleEnum.CYBER_SECURITY);
+        invalidEntry.setWeek(WeekEnum.WEEK_5);
+        invalidEntry.setContent("This entry is missing a title.");
+        invalidEntry.setConfidence(ConfidenceEnum.MEDIUM);
+
+        try {
+            entryServiceImpl.addEntry(invalidEntry);
+        } catch (Exception e) {
+            System.out.println("Expected exception caught: " + e.getMessage());
+        }
+
+        List<Entry> updatedEntries = entryServiceImpl.getAllEntries();
+        assertEquals(9, updatedEntries.size());
+    }
+
 
 }
