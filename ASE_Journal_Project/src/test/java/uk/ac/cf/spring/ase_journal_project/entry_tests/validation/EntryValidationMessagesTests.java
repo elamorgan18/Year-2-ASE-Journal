@@ -64,6 +64,16 @@ public class EntryValidationMessagesTests {
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Title cannot exceed 50 characters")));
     }
 
+    //Title too long
+    @Test
+    void testTitleTooShort() {
+        Entry entry = validEntry();
+        entry.setTitle("A".repeat(2));
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Title must be more than 3 characters")));
+    }
+
     //Missing module
     @Test
     void testMissingModule() {

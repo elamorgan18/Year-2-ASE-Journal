@@ -1,7 +1,6 @@
 USE journal;
 
-delete
-from entry;
+DELETE FROM entry;
 
 INSERT INTO entry (title, module, week, content, confidence)
 VALUES

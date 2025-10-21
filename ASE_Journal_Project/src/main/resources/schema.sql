@@ -1,3 +1,4 @@
+USE journal;
 
 drop table if exists entry;
 

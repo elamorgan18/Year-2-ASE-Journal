@@ -3,6 +3,7 @@ package uk.ac.cf.spring.ase_journal_project.entry_tests.full;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.Entry;
 import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
@@ -14,15 +15,21 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
+@Transactional
 public class AddEntryTests {
 
     @Autowired
     private EntryServiceImpl entryServiceImpl;
 
-    // this test sees if the database holds 9 entries
+
+        // this test sees if the database holds 9 entries
     @Test
     public void shouldGetNineEntries() throws Exception {
         List<Entry> entries = entryServiceImpl.getAllEntries();
+        System.out.println("Number of entries found: " + entries.size());
+        System.out.println("Entries found:");
+        entries.forEach(e -> System.out.println(" - " + e.getTitle()));
+
 
         assertEquals(9, entries.size());
     }
