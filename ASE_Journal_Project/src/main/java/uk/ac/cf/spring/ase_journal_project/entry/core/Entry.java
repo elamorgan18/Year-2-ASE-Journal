@@ -28,7 +28,7 @@ public class Entry {
     @Size(max = 2000, message = "{entry.content.size}")
     private String content;
 
-    @NotBlank(message ="{entry.questions.required}")
+    @NotBlank(message = "{entry.questions.required}")
     @Size(min = 3, message = "{entry.questions.sizeSmall}")
     @Size(max = 100, message = "{entry.questions.sizeBig}")
     private String questions;
@@ -97,5 +97,21 @@ public class Entry {
     public void setConfidence(ConfidenceEnum confidence) {
         this.confidence = confidence;
     }
+
+
+//Enum description getters
+    public String getModuleDescription() {
+        return module != null ? module.getDescription() : "";
+    }
+
+    public String getWeekDescription() {
+        return week != null ? week.getDescription() : "";
+    }
+
+    public String getConfidenceDescription() {
+        return confidence != null ? confidence.getDescription() : "";
+    }
+
+
 
 }

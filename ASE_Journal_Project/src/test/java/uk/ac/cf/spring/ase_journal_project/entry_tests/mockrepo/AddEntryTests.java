@@ -29,13 +29,14 @@ public class AddEntryTests {
 
     // Test that the entry gets saved if all conditions are okay
     @Test
-    public void testAddEntry() throws Exception {
+    public void testAddEntry() {
 
         Entry entry = new Entry();
         entry.setTitle("Cookies in Cyber Security");
         entry.setModule(ModuleEnum.CYBER_SECURITY);
         entry.setWeek(WeekEnum.WEEK_2);
         entry.setContent("I was taught not to trust Cookies on the trains wifi!");
+        entry.setQuestions("What is your favorite color?");
         entry.setConfidence(ConfidenceEnum.HIGH);
 
         entryService.addEntry(entry);

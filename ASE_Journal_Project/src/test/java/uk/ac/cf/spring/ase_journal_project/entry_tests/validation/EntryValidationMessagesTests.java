@@ -29,6 +29,7 @@ public class EntryValidationMessagesTests {
         entry.setModule(ModuleEnum.CYBER_SECURITY);
         entry.setWeek(WeekEnum.WEEK_2);
         entry.setContent("Valid content");
+        entry.setQuestions("Valid questions");
         entry.setConfidence(ConfidenceEnum.HIGH);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
@@ -49,6 +50,7 @@ public class EntryValidationMessagesTests {
         entry.setModule(ModuleEnum.CYBER_SECURITY);
         entry.setWeek(WeekEnum.WEEK_2);
         entry.setContent("Valid content");
+        entry.setQuestions("Valid questions");
         entry.setConfidence(ConfidenceEnum.HIGH);
         return entry;
     }
@@ -113,6 +115,37 @@ public class EntryValidationMessagesTests {
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Content cannot exceed 2000 characters")));
     }
+
+    @Test
+    void testMissingQuestions() {
+        Entry entry = validEntry();
+        entry.setQuestions("");
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream()
+                .anyMatch(v -> v.getMessage().equals("Questions cannot be empty")));
+    }
+
+    @Test
+    void testQuestionsTooLong() {
+        Entry entry = validEntry();
+        entry.setQuestions("A".repeat(101));
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream()
+                .anyMatch(v -> v.getMessage().equals("Questions cannot exceed 100 characters")));
+    }
+
+    @Test
+    void testQuestionsTooShort() {
+        Entry entry = validEntry();
+        entry.setQuestions("A".repeat(2));
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream()
+                .anyMatch(v -> v.getMessage().equals("Questions must be more than 3 characters")));
+    }
+
 
     //Missing confidence
     @Test

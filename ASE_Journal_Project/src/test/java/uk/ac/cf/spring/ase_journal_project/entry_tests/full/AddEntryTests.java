@@ -44,6 +44,7 @@ public class AddEntryTests {
                         .param("module", "COMMERCIAL_APPLICATIONS_WITH_JAVA")
                         .param("week", "WEEK_2")
                         .param("content", "This is a test entry from integration test.")
+                        .param("questions", "What is an integration tes?.")
                         .param("confidence", "HIGH"))
                 // Then it redirects to the journal page
                 .andExpect(status().is3xxRedirection())
@@ -81,6 +82,7 @@ public class AddEntryTests {
         entry.setWeek(WeekEnum.WEEK_2);
         entry.setContent("Test Content");
         entry.setConfidence(ConfidenceEnum.HIGH);
+        entry.setQuestions("What is an integration test?");
         entryServiceImpl.addEntry(entry);
 
         //check if it has been saved
@@ -99,6 +101,7 @@ public class AddEntryTests {
         invalidEntry.setModule(ModuleEnum.CYBER_SECURITY);
         invalidEntry.setWeek(WeekEnum.WEEK_5);
         invalidEntry.setContent("This entry is missing a title.");
+        invalidEntry.setQuestions("What is an integration test?");
         invalidEntry.setConfidence(ConfidenceEnum.MEDIUM);
 
         try {

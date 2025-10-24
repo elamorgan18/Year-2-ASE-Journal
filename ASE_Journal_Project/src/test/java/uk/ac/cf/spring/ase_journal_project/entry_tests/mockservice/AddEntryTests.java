@@ -39,6 +39,7 @@ public class AddEntryTests {
                         .param("module", ModuleEnum.CYBER_SECURITY.name())
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "I was taught not to trust Cookies on the train's wifi!")
+                        .param("questions","What is your favourite cookie" )
                         .param("confidence", ConfidenceEnum.HIGH.name()))
                 .andDo(print())
                 .andExpect(status().is3xxRedirection())
@@ -61,6 +62,7 @@ public class AddEntryTests {
                         .param("module", ModuleEnum.CYBER_SECURITY.name())
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "I was taught not to trust Cookies on the train's wifi!")
+                        .param("questions","What is your favourite cookie" )
                         .param("confidence", ConfidenceEnum.HIGH.name()))
                 .andDo(print())
                 .andExpect(status().isOk()) // form re-rendered

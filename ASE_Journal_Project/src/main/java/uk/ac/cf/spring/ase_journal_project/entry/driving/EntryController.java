@@ -11,6 +11,8 @@ import uk.ac.cf.spring.ase_journal_project.entry.*;
 import uk.ac.cf.spring.ase_journal_project.entry.core.Entry;
 import uk.ac.cf.spring.ase_journal_project.entry.core.EntryService;
 
+import java.util.List;
+
 @Controller
 public class EntryController {
 
@@ -41,5 +43,12 @@ public class EntryController {
 
         entryService.addEntry(entry);
         return "redirect:/journal";
+    }
+
+    @GetMapping("/view-entries")
+    public String viewEntries(Model model) {
+        List<Entry> entries = entryService.getAllEntries();
+        model.addAttribute("entries", entries);
+        return "entry/view-entries";
     }
 }
