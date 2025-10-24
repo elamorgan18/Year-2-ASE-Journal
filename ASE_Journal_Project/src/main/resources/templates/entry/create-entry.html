@@ -50,6 +50,12 @@
         </div>
 
         <div class="mb-3">
+          <label for="questions" class="form-label">Questions</label>
+          <textarea th:field="*{questions}" class="form-control" id="questions" rows="5" placeholder="Write your questions..." required></textarea>
+          <div class="text-danger" th:if="${#fields.hasErrors('questions')}" th:errors="*{questions}"></div>
+        </div>
+
+        <div class="mb-3">
           <label for="confidence" class="form-label">Confidence</label>
           <select th:field="*{confidence}" class="form-select" id="confidence" required>
             <option th:value="''" th:selected="${entry.confidence == null}">-- Select your confidence level --</option>

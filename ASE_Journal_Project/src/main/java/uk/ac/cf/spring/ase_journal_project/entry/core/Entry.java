@@ -28,6 +28,9 @@ public class Entry {
     @Size(max = 2000, message = "{entry.content.size}")
     private String content;
 
+    @NotBlank(message ="{entry.questions.required}")
+    @Size(min = 3, message = "{entry.questions.sizeSmall}")
+    @Size(max = 100, message = "{entry.questions.sizeBig}")
     private String questions;
 
     private LocalDateTime dateCreated = LocalDateTime.now();
