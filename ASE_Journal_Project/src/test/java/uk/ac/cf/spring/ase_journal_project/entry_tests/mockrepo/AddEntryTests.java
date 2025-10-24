@@ -6,7 +6,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
-import uk.ac.cf.spring.ase_journal_project.entry.Entry;
+import uk.ac.cf.spring.ase_journal_project.entry.core.Entry;
 import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.core.EntryService;

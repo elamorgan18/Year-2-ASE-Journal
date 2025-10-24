@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import uk.ac.cf.spring.ase_journal_project.entry.*;
+import uk.ac.cf.spring.ase_journal_project.entry.core.Entry;
 import uk.ac.cf.spring.ase_journal_project.entry.core.EntryService;
 
 @Controller

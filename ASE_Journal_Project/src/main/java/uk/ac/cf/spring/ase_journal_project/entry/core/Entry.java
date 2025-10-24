@@ -1,8 +1,11 @@
-package uk.ac.cf.spring.ase_journal_project.entry;
+package uk.ac.cf.spring.ase_journal_project.entry.core;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
+import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
+import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
 
 import java.time.LocalDateTime;
 
@@ -24,6 +27,8 @@ public class Entry {
     @NotBlank(message = "{entry.content.required}")
     @Size(max = 2000, message = "{entry.content.size}")
     private String content;
+
+    private String questions;
 
     private LocalDateTime dateCreated = LocalDateTime.now();
 
@@ -69,6 +74,10 @@ public class Entry {
     public void setContent(String content) {
         this.content = content;
     }
+
+    //Questions
+    public String getQuestions() { return questions; }
+    public void setQuestions(String questions) { this.questions = questions; }
 
     //Date
     public LocalDateTime getDateCreated() {
