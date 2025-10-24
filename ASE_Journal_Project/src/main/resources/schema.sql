@@ -8,6 +8,7 @@ CREATE TABLE entry (
                        module VARCHAR(50),
                        week VARCHAR(50),
                        content TEXT,
+                       questions TEXT,
                        date_created DATETIME DEFAULT CURRENT_TIMESTAMP,
                        confidence VARCHAR(50)
 );

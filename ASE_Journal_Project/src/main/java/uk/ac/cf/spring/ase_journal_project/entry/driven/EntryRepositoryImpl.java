@@ -32,6 +32,7 @@ public class EntryRepositoryImpl implements EntryRepository {
             entry.setModule(ModuleEnum.valueOf(rs.getString("module")));
             entry.setWeek(WeekEnum.valueOf(rs.getString("week")));
             entry.setContent(rs.getString("content"));
+            entry.setQuestions(rs.getString("questions"));
             entry.setDateCreated(rs.getTimestamp("date_created").toLocalDateTime());
             entry.setConfidence(ConfidenceEnum.valueOf(rs.getString("confidence")));
             return entry;
@@ -41,14 +42,15 @@ public class EntryRepositoryImpl implements EntryRepository {
     @Override
     public void save(Entry entry) {
         String sql = """
-            INSERT INTO entry (title, module, week, content, date_created, confidence)
-            VALUES (?, ?, ?, ?, ?, ?)
+            INSERT INTO entry (title, module, week, content, questions, date_created, confidence)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
             """;
         jdbc.update(sql,
                 entry.getTitle(),
                 entry.getModule().name(),
                 entry.getWeek().name(),
                 entry.getContent(),
+                entry.getQuestions(),
                 LocalDateTime.now(),
                 entry.getConfidence().name());
     }
