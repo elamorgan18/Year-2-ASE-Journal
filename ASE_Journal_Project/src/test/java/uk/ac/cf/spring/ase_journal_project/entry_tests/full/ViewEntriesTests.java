@@ -28,8 +28,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class ViewEntriesTests {
 
     @Autowired
-    private EntryServiceImpl entryServiceImpl
-            ;
+    private EntryServiceImpl entryServiceImpl;
+
     @Autowired
     private MockMvc mvc;
 
