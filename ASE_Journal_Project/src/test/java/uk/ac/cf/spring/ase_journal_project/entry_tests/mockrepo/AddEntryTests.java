@@ -31,13 +31,15 @@ public class AddEntryTests {
     @Test
     public void testAddEntry() {
 
-        Entry entry = new Entry();
-        entry.setTitle("Cookies in Cyber Security");
-        entry.setModule(ModuleEnum.CYBER_SECURITY);
-        entry.setWeek(WeekEnum.WEEK_2);
-        entry.setContent("I was taught not to trust Cookies on the trains wifi!");
-        entry.setQuestions("What is your favorite color?");
-        entry.setConfidence(ConfidenceEnum.HIGH);
+        Entry entry = new Entry(
+                1L,
+                "Cookies in Cyber Security",
+                ModuleEnum.CYBER_SECURITY,
+                WeekEnum.WEEK_2,
+                "I was taught not to trust Cookies on the trains wifi!",
+                "What is your favorite color?",
+                ConfidenceEnum.HIGH
+        );
 
         entryService.addEntry(entry);
         assertNotNull(entry.getDateCreated());

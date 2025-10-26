@@ -24,7 +24,9 @@ public class EntryController {
 
     @GetMapping("/create-entry")
     public String showCreateEntryForm(Model model) {
-        model.addAttribute("entry", new Entry());
+        Entry entry = new Entry(1L,"", null, null, "", "", null);
+
+        model.addAttribute("entry", entry);
         model.addAttribute("modules", ModuleEnum.values());
         model.addAttribute("weeks", WeekEnum.values());
         model.addAttribute("confidences", ConfidenceEnum.values());

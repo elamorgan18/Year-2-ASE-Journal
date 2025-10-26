@@ -24,17 +24,21 @@ public class EntryRepositoryImpl implements EntryRepository {
         setEntryMapper();
     }
 
+
     private void setEntryMapper() {
         entryMapper = (ResultSet rs, int i) -> {
-            Entry entry = new Entry();
+            Entry entry = new Entry(
+                    (long) i,
+                    rs.getString("title"),
+                    ModuleEnum.valueOf(rs.getString("module")),
+                    WeekEnum.valueOf(rs.getString("week")),
+                    rs.getString("content"),
+                    rs.getString("questions"),
+                    ConfidenceEnum.valueOf(rs.getString("confidence"))
+            );
             entry.setId(rs.getLong("id"));
-            entry.setTitle(rs.getString("title"));
-            entry.setModule(ModuleEnum.valueOf(rs.getString("module")));
-            entry.setWeek(WeekEnum.valueOf(rs.getString("week")));
-            entry.setContent(rs.getString("content"));
-            entry.setQuestions(rs.getString("questions"));
             entry.setDateCreated(rs.getTimestamp("date_created").toLocalDateTime());
-            entry.setConfidence(ConfidenceEnum.valueOf(rs.getString("confidence")));
+
             return entry;
         };
     }
