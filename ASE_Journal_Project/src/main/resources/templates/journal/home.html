@@ -7,13 +7,15 @@
 </head>
 <body>
     <div th:replace="~{fragments/header :: header}"/></div>
-    <h1>My Journal</h1>
-    <p>This is the home page of your journal web app.</p>
+    <div class = "home-container">
+        <h1>My ASE Reflective Journal</h1>
+        <p>Document your studies and your understanding within Applied Software Engineering.</p>
 
-    <a href="/create-entry" class="create-entry-link">Create An Entry</a>
-    <br>
-    <a href="/view-entries" class="view_entries-link">View All My Entries</a>
-
+        <div class = "button-row">
+            <a href="/create-entry" class="button-link">Create An Entry</a>
+            <a href="/view-entries" class="button-link">View All My Entries</a>
+        </div>
+    </div>
     <div th:replace="fragments/footer :: footer"></div>
 </body>
 </html>
