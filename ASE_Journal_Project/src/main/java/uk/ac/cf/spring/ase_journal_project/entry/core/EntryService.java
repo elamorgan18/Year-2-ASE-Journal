@@ -7,4 +7,5 @@ public interface EntryService {
 
     void addEntry(Entry entry);
     List<Entry> getAllEntries();
+    Entry getEntryById(int id);
 }

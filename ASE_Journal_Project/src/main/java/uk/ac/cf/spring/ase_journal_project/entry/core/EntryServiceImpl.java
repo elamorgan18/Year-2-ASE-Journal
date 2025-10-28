@@ -26,4 +26,8 @@ public class EntryServiceImpl implements EntryService {
     public List<Entry> getAllEntries() {
         return entryRepository.findAll();
     }
+
+    public Entry getEntryById(int id) {
+        return
+    }
 }
