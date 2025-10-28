@@ -1,10 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title th:text="'Viewing: ' + ${entry.title}">View Entry</title>
+    <th:block th:replace="~{fragments/header :: bootstrap-css}"></th:block>
 </head>
 <body>
+<div th:replace="~{fragments/header :: header}"></div>
 
+<div class="container mt-5">
+    <h2 class="mb-4" th:text="${entry.title}">Entry Title</h2>
+
+    <table class="table table-bordered">
+        <tbody>
+        <tr>
+            <th scope="row">Module</th>
+            <td th:text="${entry.moduleDescription}">Module Name</td>
+        </tr>
+        <tr>
+            <th scope="row">Week</th>
+            <td th:text="${entry.weekDescription}">Week Number</td>
+        </tr>
+        <tr>
+            <th scope="row">Confidence</th>
+            <td th:text="${entry.confidenceDescription}">Confidence Level</td>
+        </tr>
+        <tr>
+            <th scope="row">Date Created</th>
+            <td th:text="${#temporals.format(entry.dateCreated, 'dd MMMM yyyy HH:mm')}">Date</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="mb-4">
+        <h5>Content</h5>
+        <p th:text="${entry.content}">Entry content goes here...</p>
+    </div>
+
+    <div class="mb-4">
+        <h5>Questions</h5>
+        <p th:text="${entry.questions}">Questions go here...</p>
+    </div>
+
+    <a href="/view-entries" class="btn btn-secondary">← Back to Entries</a>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 </html>
