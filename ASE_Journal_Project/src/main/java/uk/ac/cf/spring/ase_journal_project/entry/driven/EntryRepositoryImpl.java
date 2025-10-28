@@ -64,5 +64,11 @@ public class EntryRepositoryImpl implements EntryRepository {
         String sql = "SELECT * FROM entry ORDER BY date_created DESC";
         return jdbc.query(sql, entryMapper);
     }
+
+    @Override
+    public Entry findById(Long Id) {
+        String sql = "SELECT * FROM entry WHERE id = ?";
+        return jdbc.queryForObject(sql, entryMapper);
+    }
 }
 
