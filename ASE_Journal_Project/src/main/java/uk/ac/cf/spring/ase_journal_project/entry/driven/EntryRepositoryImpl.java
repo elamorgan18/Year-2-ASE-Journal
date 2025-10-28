@@ -66,9 +66,9 @@ public class EntryRepositoryImpl implements EntryRepository {
     }
 
     @Override
-    public Entry findById(Long Id) {
+    public Entry findById(Long id) {
         String sql = "SELECT * FROM entry WHERE id = ?";
-        return jdbc.queryForObject(sql, entryMapper);
+        return jdbc.queryForObject(sql, entryMapper, id);
     }
 }
 

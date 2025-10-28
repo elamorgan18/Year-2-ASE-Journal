@@ -6,6 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import uk.ac.cf.spring.ase_journal_project.entry.*;
 import uk.ac.cf.spring.ase_journal_project.entry.core.Entry;
@@ -52,5 +53,12 @@ public class EntryController {
         List<Entry> entries = entryService.getAllEntries();
         model.addAttribute("entries", entries);
         return "entry/view-entries";
+    }
+
+    @GetMapping("single-entry/{id}")
+    public String viewEntryById(@PathVariable Long id, Model model) {
+        Entry entry = entryService.getEntryById(id);
+        model.addAttribute("entry", entry);
+        return "entry/view-single-entry";
     }
 }
