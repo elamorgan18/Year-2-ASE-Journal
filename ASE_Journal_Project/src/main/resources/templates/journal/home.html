@@ -3,11 +3,10 @@
 <head>
     <title>My Journal Home</title>
     <link rel="stylesheet" th:href="@{/styles/styles.css}">
-    <link th:replace="~{fragments/header :: bootstrap-css}"/>
 </head>
 <body>
-    <div th:replace="~{fragments/header :: header}"/></div>
     <div class = "home-container">
+        <div th:replace="~{fragments/header :: bootstrap-css}"></div>
         <h1>My ASE Reflective Journal</h1>
         <p>Document your studies and your understanding within Applied Software Engineering.</p>
 
