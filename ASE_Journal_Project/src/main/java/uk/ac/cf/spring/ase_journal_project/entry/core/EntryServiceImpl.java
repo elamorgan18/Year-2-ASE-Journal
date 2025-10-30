@@ -1,21 +1,19 @@
 package uk.ac.cf.spring.ase_journal_project.entry.core;
 
 import org.springframework.stereotype.Service;
-import uk.ac.cf.spring.ase_journal_project.entry.driven.EntryRepositoryImpl;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class EntryServiceImpl implements EntryService {
 
     private final EntryRepository entryRepository;
-    private final EntryRepositoryImpl entryRepositoryImpl;
 
-    public EntryServiceImpl(EntryRepository entryRepository, EntryRepositoryImpl entryRepositoryImpl) {
+
+    public EntryServiceImpl(EntryRepository entryRepository) {
         this.entryRepository = entryRepository;
-        this.entryRepositoryImpl = entryRepositoryImpl;
+
     }
 
     // calling the repository add entry method and setting date it was created
