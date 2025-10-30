@@ -61,4 +61,14 @@ public class EntryController {
         model.addAttribute("entry", entry);
         return "entry/view-single-entry";
     }
+
+    @GetMapping("/single-entry/edit/{id}")
+    public String showEditEntryForm(@PathVariable Long id, Model model) {
+        Entry entry = entryService.getEntryById(id);
+        model.addAttribute("entry", entry);
+        model.addAttribute("modules", ModuleEnum.values());
+        model.addAttribute("weeks", WeekEnum.values());
+        model.addAttribute("confidences", ConfidenceEnum.values());
+        return "entry/edit-single-entry";
+    }
 }
