@@ -1,6 +1,5 @@
 package uk.ac.cf.spring.ase_journal_project.entry_tests.mockservice;
 
-import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;

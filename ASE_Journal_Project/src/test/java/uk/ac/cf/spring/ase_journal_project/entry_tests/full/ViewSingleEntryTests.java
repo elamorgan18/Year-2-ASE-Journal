@@ -65,7 +65,13 @@ public class ViewSingleEntryTests {
 
         // id will be 10 since there are 9 entries already in the database
         List<Entry> entries = entryServiceImpl.getAllEntries();
-        Entry createdEntry = entries.get(0);
+
+        // this will get the entry that i just created
+        Entry createdEntry = entries.stream()
+                .filter(e -> e.getTitle().equals("I love testing"))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Entry not found"));
+
         Long entryId = createdEntry.getId();
 
         assertEquals(10, entries.size());
