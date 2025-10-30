@@ -71,4 +71,22 @@ public class EntryController {
         model.addAttribute("confidences", ConfidenceEnum.values());
         return "entry/edit-single-entry";
     }
+
+    @PostMapping("/edit-entry/{id}")
+    public String updateEntry(
+            @PathVariable Long id,
+            @Valid @ModelAttribute("entry") Entry updatedEntry,
+            BindingResult bindingResult,
+            Model model) {
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("modules", ModuleEnum.values());
+            model.addAttribute("weeks", WeekEnum.values());
+            model.addAttribute("confidences", ConfidenceEnum.values());
+            return "entry/edit-single-entry";
+        }
+
+        entryService.updateEntry(id, updatedEntry);
+        return "redirect:/single-entry/" + id;
+    }
 }

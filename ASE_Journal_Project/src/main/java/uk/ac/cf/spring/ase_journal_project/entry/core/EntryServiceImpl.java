@@ -5,6 +5,7 @@ import uk.ac.cf.spring.ase_journal_project.entry.driven.EntryRepositoryImpl;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EntryServiceImpl implements EntryService {
@@ -30,30 +31,15 @@ public class EntryServiceImpl implements EntryService {
         return entryRepository.findAll();
     }
 
+    //get an entry by the id
     public Entry getEntryById(Long id) {
         return entryRepository.findById(id);
     }
 
+    // update entry but keep existing id
     public void updateEntry(Long id, Entry updatedEntry) {
-        Entry existingEntry = entryRepository.findById(id);
-        if (existingEntry != null) {
-            // reconstruct a new Entry object with updated fields
-            Entry newEntry = new Entry(
-                    id,
-                    updatedEntry.getTitle(),
-                    updatedEntry.getModule(),
-                    updatedEntry.getWeek(),
-                    updatedEntry.getContent(),
-                    updatedEntry.getQuestions(),
-                    updatedEntry.getConfidence()
-            );
-
-            // preserve the original creation date
-            newEntry.setDateCreated(existingEntry.getDateCreated());
-
-            // save the updated entry
-            entryRepository.save(newEntry);
-        }
-
+        entryRepository.update(id, updatedEntry);
     }
+
+
 }

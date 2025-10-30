@@ -7,5 +7,6 @@ public interface EntryRepository {
     void save(Entry entry);
     List<Entry> findAll();
     Entry findById(Long id);
+    void update(Long id, Entry entry);
 
 }

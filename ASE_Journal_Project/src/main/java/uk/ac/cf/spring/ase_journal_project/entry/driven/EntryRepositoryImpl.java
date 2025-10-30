@@ -60,6 +60,21 @@ public class EntryRepositoryImpl implements EntryRepository {
     }
 
     @Override
+    public void update(Long id, Entry entry) {
+        String sql =
+            "update entry set title = ?, module = ?, week = ?, content = ?, questions = ?, date_created = ?, confidence = ? where id = ?";
+        jdbc.update(sql,
+                entry.getTitle(),
+                entry.getModule().name(),
+                entry.getWeek().name(),
+                entry.getContent(),
+                entry.getQuestions(),
+                LocalDateTime.now(),
+                entry.getConfidence().name(),
+                id);
+    }
+
+    @Override
     public List<Entry> findAll() {
         String sql = "SELECT * FROM entry ORDER BY date_created DESC";
         return jdbc.query(sql, entryMapper);
