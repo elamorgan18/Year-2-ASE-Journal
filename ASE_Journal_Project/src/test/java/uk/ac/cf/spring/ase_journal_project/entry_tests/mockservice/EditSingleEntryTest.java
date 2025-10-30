@@ -10,7 +10,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.ResultMatcher;
+import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
@@ -18,6 +18,8 @@ import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.core.Entry;
 import uk.ac.cf.spring.ase_journal_project.entry.core.EntryServiceImpl;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -37,11 +39,11 @@ public class EditSingleEntryTest {
     public void testUpdateEntryMockingService() throws Exception {
         Long entryId = 10L;
 
-        // original entry with WEEK_4
+        // original entry with week 4
         Entry originalEntry = new Entry(entryId, "Week Change Test", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_4,
                 "Original content", "Original questions", ConfidenceEnum.MEDIUM);
 
-        // updated entry with WEEK_8
+        // updated entry with week 8
         Entry updatedEntry = new Entry(entryId, "Week Change Test", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_8,
                 "Original content", "Original questions", ConfidenceEnum.MEDIUM);
 
@@ -63,11 +65,20 @@ public class EditSingleEntryTest {
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/single-entry/" + entryId));
 
-        // perform GET to confirm WEEK_8 is shown
-        mvc.perform(MockMvcRequestBuilders.get("/single-entry/{id}", entryId))
+        // perform GET to confirm week 8 is shown
+        MvcResult result = mvc.perform(MockMvcRequestBuilders.get("/single-entry/{id}", entryId))
                 .andExpect(status().isOk())
-                .andExpect(content().string(Matchers.containsString("Week 8")))
-                .andExpect(content().string(Matchers.not(Matchers.containsString("Week 4"))));
+                .andReturn();
+
+        String responseContent = result.getResponse().getContentAsString();
+
+        // confirm the updated value is present
+        assertTrue(responseContent.contains("Week 8"));
+
+        // confirm the original value is no longer present
+        assertFalse(responseContent.contains(originalEntry.getWeekDescription()));
+
+
 
 
 
