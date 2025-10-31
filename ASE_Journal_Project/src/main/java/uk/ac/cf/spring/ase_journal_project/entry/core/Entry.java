@@ -18,28 +18,28 @@ public class Entry {
     @NotBlank(message ="{entry.title.required}")
     @Size(min = 3, message = "{entry.title.sizeSmall}")
     @Size(max = 50, message = "{entry.title.sizeBig}")
-    private String title;
+    private final String title;
 
     @NotNull(message = "{entry.module.required}")
-    private ModuleEnum module;
+    private final ModuleEnum module;
 
     @NotNull(message = "{entry.week.required}")
-    private WeekEnum week;
+    private final WeekEnum week;
 
     @NotBlank(message = "{entry.content.required}")
     @Size(max = 2000, message = "{entry.content.size}")
-    private String content;
+    private final String content;
 
     @NotBlank(message = "{entry.questions.required}")
     @Size(min = 3, message = "{entry.questions.sizeSmall}")
     @Size(max = 100, message = "{entry.questions.sizeBig}")
-    private String questions;
+    private final String questions;
 
     @Setter
     private LocalDateTime dateCreated = LocalDateTime.now();
 
     @NotNull(message = "{entry.confidence.required}")
-    private ConfidenceEnum confidence;
+    private final ConfidenceEnum confidence;
 
     //Constructor
 
