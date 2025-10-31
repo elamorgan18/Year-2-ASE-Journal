@@ -1,5 +1,7 @@
 package uk.ac.cf.spring.ase_journal_project.entry;
 
+import lombok.Getter;
+
 public enum WeekEnum {
 
     WEEK_1("Week 1"),
@@ -15,13 +17,11 @@ public enum WeekEnum {
     WEEK_11("Week 11"),
     WEEK_12("Week 12");
 
+    @Getter
     private final String description;
 
     WeekEnum(String description) {
         this.description = description;
     }
 
-    public String getDescription() {
-        return description;
-    }
 }
