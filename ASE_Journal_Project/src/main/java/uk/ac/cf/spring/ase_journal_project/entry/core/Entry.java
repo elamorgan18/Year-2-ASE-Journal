@@ -33,7 +33,8 @@ public class Entry {
 
     @Getter
     @NotBlank(message = "{entry.content.required}")
-    @Size(max = 2000, message = "{entry.content.size}")
+    @Size(min = 3, message = "{entry.content.sizeSmall}")
+    @Size(max = 2000, message = "{entry.content.sizeBig}")
     private final String content;
 
     @Getter

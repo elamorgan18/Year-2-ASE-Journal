@@ -24,13 +24,6 @@ public class EntryValidationMessagesTests {
     // Testing missing title with everything else entered
     @Test
     void testMissingTitleTriggersResolvedMessage() {
-//        Entry entry = new Entry();
-//        entry.setTitle("");
-//        entry.setModule(ModuleEnum.CYBER_SECURITY);
-//        entry.setWeek(WeekEnum.WEEK_2);
-//        entry.setContent("Valid content");
-//        entry.setQuestions("Valid questions");
-//        entry.setConfidence(ConfidenceEnum.HIGH);
 
         Entry entry = new Entry(1L,"", ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Test content", "Test questions", ConfidenceEnum.HIGH);
 
@@ -109,6 +102,16 @@ public class EntryValidationMessagesTests {
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Content cannot exceed 2000 characters")));
+    }
+
+    // Content too short
+    @Test
+    void testContentTooShort() {
+
+        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "A".repeat(2), "Test questions", ConfidenceEnum.HIGH);
+
+        Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Content must be more than 3 characters")));
     }
 
     @Test
