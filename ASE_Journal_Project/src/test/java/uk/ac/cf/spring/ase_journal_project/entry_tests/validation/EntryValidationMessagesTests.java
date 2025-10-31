@@ -37,11 +37,7 @@ public class EntryValidationMessagesTests {
                 .anyMatch(v -> v.getMessage().equals("Title is required")));
     }
 
-    //Testing every validation - using a helper to create valid entry
-
-    private Entry validEntry() {
-        return new Entry(1L,"Entry Title ", ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Test content", "Test questions", ConfidenceEnum.HIGH);
-    }
+    //Testing every validation
 
 
     //Title too long

@@ -26,9 +26,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class EditSingleEntryTests {
 
     @Autowired
-    private EntryServiceImpl entryServiceImpl;
-
-    @Autowired
     private MockMvc mvc;
 
     @Test
