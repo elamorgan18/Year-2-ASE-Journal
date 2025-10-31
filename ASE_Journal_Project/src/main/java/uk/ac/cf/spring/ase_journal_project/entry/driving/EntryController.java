@@ -89,4 +89,10 @@ public class EntryController {
         entryService.updateEntry(id, updatedEntry);
         return "redirect:/single-entry/" + id;
     }
+
+    @PostMapping("/delete-entry/{id}")
+    public String deleteEntry(@PathVariable Long id) {
+        entryService.deleteEntry(id);
+        return "redirect:/view-entries";
+    }
 }

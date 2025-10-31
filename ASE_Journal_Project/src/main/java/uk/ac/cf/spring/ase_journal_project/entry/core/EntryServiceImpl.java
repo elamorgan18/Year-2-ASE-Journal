@@ -40,7 +40,7 @@ public class EntryServiceImpl implements EntryService {
     }
 
     // delete an entry from the database
-    public void deleteEntryById(Long id) {
+    public void deleteEntry(Long id) {
         entryRepository.delete(id);
     }
 
