@@ -75,6 +75,12 @@ public class EntryRepositoryImpl implements EntryRepository {
     }
 
     @Override
+    public void delete(Long id) {
+        String sql = "DELETE FROM entry WHERE id = ?";
+        jdbc.update(sql, id);
+    }
+
+    @Override
     public List<Entry> findAll() {
         String sql = "SELECT * FROM entry ORDER BY date_created DESC";
         return jdbc.query(sql, entryMapper);

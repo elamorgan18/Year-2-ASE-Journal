@@ -8,5 +8,6 @@ public interface EntryRepository {
     List<Entry> findAll();
     Entry findById(Long id);
     void update(Long id, Entry entry);
+    void delete(Long id);
 
 }
