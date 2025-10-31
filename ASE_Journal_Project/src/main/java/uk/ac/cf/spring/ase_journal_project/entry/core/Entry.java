@@ -3,6 +3,7 @@ package uk.ac.cf.spring.ase_journal_project.entry.core;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
 import lombok.Setter;
 import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
@@ -12,37 +13,44 @@ import java.time.LocalDateTime;
 
 public class Entry {
 
+    @Getter
     @Setter
     private Long id;
 
+    @Getter
     @NotBlank(message ="{entry.title.required}")
     @Size(min = 3, message = "{entry.title.sizeSmall}")
     @Size(max = 50, message = "{entry.title.sizeBig}")
     private final String title;
 
+    @Getter
     @NotNull(message = "{entry.module.required}")
     private final ModuleEnum module;
 
+    @Getter
     @NotNull(message = "{entry.week.required}")
     private final WeekEnum week;
 
+    @Getter
     @NotBlank(message = "{entry.content.required}")
     @Size(max = 2000, message = "{entry.content.size}")
     private final String content;
 
+    @Getter
     @NotBlank(message = "{entry.questions.required}")
     @Size(min = 3, message = "{entry.questions.sizeSmall}")
     @Size(max = 100, message = "{entry.questions.sizeBig}")
     private final String questions;
 
+    @Getter
     @Setter
     private LocalDateTime dateCreated = LocalDateTime.now();
 
+    @Getter
     @NotNull(message = "{entry.confidence.required}")
     private final ConfidenceEnum confidence;
 
     //Constructor
-
     public Entry(Long id, String title, ModuleEnum module, WeekEnum week, String content, String questions, ConfidenceEnum confidence) {
         this.id = id;
         this.title = title;
@@ -53,53 +61,8 @@ public class Entry {
         this.confidence = confidence;
     }
 
-    //ID's
-    public Long getId() {
-        return id;
-    }
 
-    //Titles
-    public String getTitle() {
-        return title;
-    }
-
-
-    //Module
-    public ModuleEnum getModule() {
-        return module;
-    }
-
-
-    //Week
-    public WeekEnum getWeek() {
-        return week;
-    }
-
-
-    //Content
-    public String getContent() {
-        return content;
-    }
-
-
-    //Questions
-    public String getQuestions() { return questions; }
-
-
-    //Date
-    public LocalDateTime getDateCreated() {
-        return dateCreated;
-    }
-
-
-    //Confidence
-    public ConfidenceEnum getConfidence() {
-        return confidence;
-    }
-
-
-
-//Enum description getters
+    //Enum description getters
     public String getModuleDescription() {
         return module != null ? module.getDescription() : "";
     }
