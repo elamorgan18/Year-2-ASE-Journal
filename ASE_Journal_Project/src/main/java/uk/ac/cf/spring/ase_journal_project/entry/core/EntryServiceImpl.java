@@ -39,5 +39,9 @@ public class EntryServiceImpl implements EntryService {
         entryRepository.update(id, updatedEntry);
     }
 
+    // delete an entry from the database
+    public void deleteEntryById(Long id) {
+        entryRepository.delete(id);
+    }
 
 }

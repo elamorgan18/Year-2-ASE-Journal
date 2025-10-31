@@ -34,5 +34,4 @@ public class JournalControllerTests {
         assertTrue(content.contains("View All My Entries"));
     }
 
-
 }
