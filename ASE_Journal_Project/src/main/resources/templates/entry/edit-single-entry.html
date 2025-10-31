@@ -75,6 +75,15 @@
         </div>
 
       </form>
+
+      <!-- Delete Button -->
+      <div class="text-center mt-3">
+        <form th:action="@{'/delete-entry/' + ${entry.id}}" method="post">
+          <button type="submit" class="btn btn-danger">Delete Entry</button>
+        </form>
+      </div>
+
+
     </div>
   </div>
 </div>
