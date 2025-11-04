@@ -19,3 +19,36 @@ VALUES
 ('Java Layered vs Hexagonal', 'COMMERCIAL_APPLICATIONS_WITH_JAVA', 'WEEK_2', 'Leanring why java has two different frameworks, neither wrong but hexagonal is my favourite.', 'Which framework is most popular?', 'MEDIUM'),
 ('Spring Boot Setup', 'COMMERCIAL_APPLICATIONS_WITH_JAVA', 'WEEK_4', 'Creating RESTful services using Spring Boot.', 'What is REST?', 'LOW'),
 ('Unit tests and full container testing', 'COMMERCIAL_APPLICATIONS_WITH_JAVA', 'WEEK_12', 'Learning how to do unit test and full container tests on components.', 'Are full container tests the best?', 'HIGH');
+
+
+
+DELETE FROM users_roles;
+DELETE FROM users;
+DELETE FROM roles;
+
+-- Insert standard roles
+INSERT INTO roles (id, name) VALUES (1, 'ROLE_USER');
+INSERT INTO roles (id, name) VALUES (2, 'ROLE_ADMIN');
+
+
+-- Passwords are BCrypt-hashed:
+-- 'admin' hash: $2a$12$zKMHlbOC7UXOLCdq5ZibC.ANCzcxgpoGbode97Dc2Fi1zakG2fP6O
+-- 'user' hash:    $2a$12$J1s9zHrJiu9VKV8J7FFXJ.U0ArVGE.9h3R94.a0OGx7a7ast0bcYi
+
+INSERT INTO users (id, username, password, full_name, enabled) VALUES
+    (101, 'admin_user', '$2a$12$zKMHlbOC7UXOLCdq5ZibC.ANCzcxgpoGbode97Dc2Fi1zakG2fP6O', 'Super Administrator', TRUE);
+
+
+INSERT INTO users (id, username, password, full_name, enabled) VALUES
+    (102, 'standard_user', '$2a$12$J1s9zHrJiu9VKV8J7FFXJ.U0ArVGE.9h3R94.a0OGx7a7ast0bcYi', 'Standard Application User', TRUE);
+
+
+-- Assign roles to users
+-- admin_user (ID 101): ROLE_USER (ID 1), ROLE_ADMIN (ID 2)
+INSERT INTO users_roles (user_id, role_id) VALUES
+                                               (101, 1),
+                                               (101, 2);
+
+-- standard_user (ID 102): ROLE_USER (ID 1)
+INSERT INTO users_roles (user_id, role_id) VALUES
+    (102, 1);
