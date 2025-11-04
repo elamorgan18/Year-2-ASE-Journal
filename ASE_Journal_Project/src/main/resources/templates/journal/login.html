@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>ASE Journal - Login</title>
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+
+</head>
+<body>
+
+<div class="container login-wrapper">
+    <div class="card w-100" style="max-width: 500px;">
+        <div class="card-body">
+            <h3 class="card-title mb-4">Journal Login </h3>
+
+            <!-- Display Login Error Message -->
+            <div th:if="${param.error}" class="alert alert-danger text-danger p-2 mb-3" role="alert">
+                Invalid username or password. Please try again.
+            </div>
+
+            <!-- Display Logout Success Message -->
+            <div th:if="${param.logout}" class="alert alert-success p-2 mb-3" role="alert">
+                You have been successfully logged out.
+            </div>
+
+            <!-- The Spring Security Login Form -->
+            <form th:action="@{/login}" method="post">
+
+                <!-- Username Field -->
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" required autofocus>
+                </div>
+
+                <!-- Password Field -->
+                <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-flex justify-content-center mt-4">
+                    <button type="submit" class="btn btn-primary px-5">Sign In</button>
+                </div>
+
+
+            </form>
+
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

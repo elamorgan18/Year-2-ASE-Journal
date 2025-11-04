@@ -59,8 +59,8 @@ public class SecurityConfig {
                 )
                 // 2. Configure Form-Based Login
                 .formLogin(form -> form
-                        // Removed .loginPage("/login") to use the default Spring Security login page
-                        .loginProcessingUrl("/login") // URL to process the login form submission
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
                         // Redirects successfully logged-in users to /journal
                         .defaultSuccessUrl("/journal", true)
                 )
