@@ -44,6 +44,7 @@ public class SecurityConfig {
             "/styles/**",
             "/login/**"
 
+
     };
 
     @Bean
@@ -52,6 +53,7 @@ public class SecurityConfig {
         http
                 // 1. Configure Request Authorization (Who can access what)
                 .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/create-user").permitAll()
                         // Allow static resources, home, and login page to be accessed by anyone
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
                         // All other requests only require successful login (authentication)
@@ -76,22 +78,22 @@ public class SecurityConfig {
         return http.build();
     }
 
-    private LogoutHandler logoutHandler() {
-        return new CustomLogoutHandler();
-    }
-
-    private AccessDeniedHandler accessDeniedHandler() {
-        return new CustomAccessDeniedHandler();
-    }
-
-
-    private AuthenticationSuccessHandler authenticationSuccessHandler() {
-        return new CustomAuthenticationSuccessHandler();
-    }
-
-    private AuthenticationFailureHandler authenticationFailureHandler() {
-        return new CustomAuthenticationFailureHandler();
-    }
+//    private LogoutHandler logoutHandler() {
+//        return new CustomLogoutHandler();
+//    }
+//
+//    private AccessDeniedHandler accessDeniedHandler() {
+//        return new CustomAccessDeniedHandler();
+//    }
+//
+//
+//    private AuthenticationSuccessHandler authenticationSuccessHandler() {
+//        return new CustomAuthenticationSuccessHandler();
+//    }
+//
+//    private AuthenticationFailureHandler authenticationFailureHandler() {
+//        return new CustomAuthenticationFailureHandler();
+//    }
 
 
     @Bean

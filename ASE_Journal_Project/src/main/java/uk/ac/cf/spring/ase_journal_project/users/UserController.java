@@ -1,5 +1,6 @@
 package uk.ac.cf.spring.ase_journal_project.users;
 
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -17,23 +18,17 @@ public class UserController {
     }
 
     @GetMapping("/create-user")
-    public String createUser(Model model) {
-        User user = new User(null, null, null);
-
-        model.addAttribute("username", user.getUsername());
-        model.addAttribute("password", user.getPassword());
-        model.addAttribute("fullName", user.getFullName());
+    public String createUserForm(Model model) {
+        model.addAttribute("user", new User(null, null, null));
         return "users/create-user";
-
     }
 
     @PostMapping("/create-user")
-    public String createUser(@ModelAttribute("user") User user, BindingResult bindingResult, Model model) {
+    public String createUserSubmit(@Valid @ModelAttribute("user") User user,
+                                   BindingResult bindingResult,
+                                   Model model) {
         if (bindingResult.hasErrors()) {
             System.out.println("Validation Failed");
-            model.addAttribute("username", user.getUsername());
-            model.addAttribute("password", user.getPassword());
-            model.addAttribute("fullName", user.getFullName());
             return "users/create-user";
         }
 
