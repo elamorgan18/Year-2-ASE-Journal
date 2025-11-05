@@ -29,7 +29,7 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public User save(User user) {
+    public void save(User user) {
         String sql = """
                 INSERT INTO users (username, password, full_name, enabled)
                 VALUES (?, ?, ?, ?)
@@ -40,7 +40,7 @@ public class UserRepositoryImpl implements UserRepository {
                 user.getFullName(),
                 user.isEnabled());
 
-        return user;
+
     }
 
 }

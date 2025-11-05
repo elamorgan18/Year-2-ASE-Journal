@@ -3,6 +3,7 @@ package uk.ac.cf.spring.ase_journal_project.entry.core;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
@@ -11,6 +12,7 @@ import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
 
 import java.time.LocalDateTime;
 
+@Data
 public class Entry {
 
     @Getter

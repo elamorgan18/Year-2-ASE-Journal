@@ -1,11 +1,9 @@
 package uk.ac.cf.spring.ase_journal_project.users;
 
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-import lombok.EqualsAndHashCode;
+import lombok.*;
 
+@Data
 @Getter
 @Setter
 @NoArgsConstructor // Default constructor
