@@ -15,18 +15,6 @@ public class UserServiceImpl implements UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-//    public void addUser(User user) {
-//        String plaintextPassword = user.getPassword();
-//
-//        String encodedPassword = passwordEncoder.encode(plaintextPassword);
-//
-//        // set the encoded password back into the user object
-//        // This is the password that gets saved to the database
-//        user.setPassword(encodedPassword);
-//        userRepository.save(user);
-//
-//        userRepository.saveRole(user.getUsername(), "ROLE_USER");
-//    }
 
     public void addUser(User user) throws UserServiceException {
         try {

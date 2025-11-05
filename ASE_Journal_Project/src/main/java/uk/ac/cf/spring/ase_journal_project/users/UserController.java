@@ -23,18 +23,6 @@ public class UserController {
         return "users/create-user";
     }
 
-//    @PostMapping("/create-user")
-//    public String createUserSubmit(@Valid @ModelAttribute("user") User user,
-//                                   BindingResult bindingResult,
-//                                   Model model) {
-//        if (bindingResult.hasErrors()) {
-//            System.out.println("Validation Failed");
-//            return "users/create-user";
-//        }
-//
-//        userService.addUser(user);
-//        return "redirect:/journal";
-//    }
 
     @PostMapping("/create-user")
     public String createUserSubmit(@Valid @ModelAttribute("user") User user,
@@ -42,7 +30,6 @@ public class UserController {
                                    Model model) {
         // 1. Check for basic validation errors (e.g., @Valid annotations on the User object)
         if (bindingResult.hasErrors()) {
-            System.out.println("Form Validation Failed");
             return "users/create-user";
         }
 
@@ -53,9 +40,6 @@ public class UserController {
             return "redirect:/journal";
 
         } catch (UserServiceImpl.UserServiceException e) {
-            // 3. Catch the custom exception thrown when a unique constraint is violated (duplicate username)
-            System.out.println("Registration Failed: " + e.getMessage());
-
             // Add a field error to 'username' so Thymeleaf displays the message under that field
             // The message comes directly from the exception: "This username is already taken..."
             bindingResult.rejectValue("username", "user.username.duplicate", e.getMessage());
