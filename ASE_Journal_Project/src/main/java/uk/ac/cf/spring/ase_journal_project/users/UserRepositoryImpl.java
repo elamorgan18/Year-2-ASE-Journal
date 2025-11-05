@@ -1,5 +1,6 @@
 package uk.ac.cf.spring.ase_journal_project.users;
 
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -41,6 +42,38 @@ public class UserRepositoryImpl implements UserRepository {
                 user.isEnabled());
 
 
+    }
+
+    @Override
+    public void saveRole(String username, String role) {
+        try {
+            // 1. Find the user's ID based on their username
+            Long userId = jdbc.queryForObject(
+                    "SELECT id FROM users WHERE username = ?",
+                    Long.class,
+                    username
+            );
+
+            // 2. Find the role's ID based on the authority name (e.g., 'ROLE_USER')
+            Integer roleId = jdbc.queryForObject(
+                    "SELECT id FROM roles WHERE name = ?",
+                    Integer.class,
+                    role
+            );
+
+            if (userId == null || roleId == null) {
+                // Log or handle the case where user or role wasn't found (shouldn't happen if setup is correct)
+                System.err.println("Could not find user or role ID for " + username + " and role " + role);
+                return;
+            }
+
+            // 3. Insert the user ID and role ID into the junction table
+            String sql = "INSERT INTO users_roles (user_id, role_id) VALUES (?, ?)";
+            jdbc.update(sql, userId, roleId);
+
+        } catch (EmptyResultDataAccessException e) {
+            System.err.println("Error saving authority: User or Role does not exist in the database. Details: " + e.getMessage());
+        }
     }
 
 }
