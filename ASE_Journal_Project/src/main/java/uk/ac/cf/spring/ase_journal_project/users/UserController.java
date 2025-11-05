@@ -23,16 +23,45 @@ public class UserController {
         return "users/create-user";
     }
 
+//    @PostMapping("/create-user")
+//    public String createUserSubmit(@Valid @ModelAttribute("user") User user,
+//                                   BindingResult bindingResult,
+//                                   Model model) {
+//        if (bindingResult.hasErrors()) {
+//            System.out.println("Validation Failed");
+//            return "users/create-user";
+//        }
+//
+//        userService.addUser(user);
+//        return "redirect:/journal";
+//    }
+
     @PostMapping("/create-user")
     public String createUserSubmit(@Valid @ModelAttribute("user") User user,
                                    BindingResult bindingResult,
                                    Model model) {
+        // 1. Check for basic validation errors (e.g., @Valid annotations on the User object)
         if (bindingResult.hasErrors()) {
-            System.out.println("Validation Failed");
+            System.out.println("Form Validation Failed");
             return "users/create-user";
         }
 
-        userService.addUser(user);
-        return "redirect:/journal";
+        try {
+            // 2. Attempt to save the user, which includes encoding the password and setting roles
+            userService.addUser(user);
+            // Success redirect
+            return "redirect:/journal";
+
+        } catch (UserServiceImpl.UserServiceException e) {
+            // 3. Catch the custom exception thrown when a unique constraint is violated (duplicate username)
+            System.out.println("Registration Failed: " + e.getMessage());
+
+            // Add a field error to 'username' so Thymeleaf displays the message under that field
+            // The message comes directly from the exception: "This username is already taken..."
+            bindingResult.rejectValue("username", "user.username.duplicate", e.getMessage());
+
+            // Return the form view to display the error message and repopulate fields
+            return "users/create-user";
+        }
     }
 }

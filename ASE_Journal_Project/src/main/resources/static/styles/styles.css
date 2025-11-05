@@ -183,9 +183,76 @@ body {
 
 
 #username,
-#password {
+#password,
+#fullName {
     height: 30px;
     margin: 8px;
     padding-left: 8px;
     font-size: 18px;
+}
+
+
+
+/* Registration Page Enhancements */
+.registration-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.registration-card {
+    width: 100%;
+    max-width: 500px;
+    background-color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+}
+
+.registration-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #4b0082;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.registration-form label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.registration-form input {
+    width: 90%;
+    padding: 4px;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+
+.registration-form .error {
+    color: red;
+    font-size: 0.85rem;
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+}
+
+.registration-form button {
+    width: 60%;
+    padding: 0.75rem;
+    margin: 8px auto 0 auto;
+    background-color: #4b0082;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.registration-form button:hover {
+    background-color: #370060;
 }
