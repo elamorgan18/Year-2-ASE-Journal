@@ -54,6 +54,7 @@ public class SecurityConfig {
                 // 1. Configure Request Authorization (Who can access what)
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/create-user").permitAll()
+                        .requestMatchers("/list-users").permitAll()
                         // Allow static resources, home, and login page to be accessed by anyone
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
                         // All other requests only require successful login (authentication)

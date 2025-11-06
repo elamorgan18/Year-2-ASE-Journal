@@ -7,6 +7,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class UserController {
@@ -47,5 +48,18 @@ public class UserController {
             // Return the form view to display the error message and repopulate fields
             return "users/create-user";
         }
+    }
+
+    @GetMapping("/list-users")
+    public String listUsers(Model model) {
+        model.addAttribute("users", userService.listAllUsers());
+        return "users/list-users";
+    }
+
+
+    @PostMapping("/disable-user")
+    public String disableUserSubmit(@RequestParam String username) {
+        userService.disableUser(username);
+        return "redirect:/list-users";
     }
 }

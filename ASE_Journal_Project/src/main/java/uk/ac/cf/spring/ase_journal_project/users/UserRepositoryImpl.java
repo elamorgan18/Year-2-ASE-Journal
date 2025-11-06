@@ -34,7 +34,9 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public List<User> findAllUsers() {
         String sql = """
-                SELECT id, username, password, full_name, enabled FROM users ORDER BY username
+                SELECT id, username, password, full_name, enabled FROM users
+                WHERE id NOT IN (SELECT user_id FROM users_roles WHERE role_id = 2)
+                ORDER BY username
                 """;
         return jdbc.query(sql, userMapper);
     }
@@ -57,7 +59,7 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public void disableUser(String username) {
         String sql = """
-                UPDATE users SET enabled = FALSE WHERE username = ?
+                UPDATE users SET enabled = 0 WHERE username = ?
                 """;
         jdbc.update(sql, username);
     }

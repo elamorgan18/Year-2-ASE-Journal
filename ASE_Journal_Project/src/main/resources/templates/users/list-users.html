@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/styles/styles.css}">
+    <th:block th:replace="~{fragments/header :: bootstrap-css}"></th:block>
+    <style>
+        .disabled-user {
+            background-color: #f8d7da; /* Light red background for disabled users */
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title mb-4 text-center">User Management</h2>
+
+
+            <table class="table table-striped table-hover">
+                <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Loop through the list of users provided by the controller -->
+                <tr th:each="user : ${users}" th:classappend="${!user.enabled} ? 'disabled-user' : ''">
+                    <td th:text="${user.id}">1</td>
+                    <td th:text="${user.username}">joe.blogs</td>
+                    <td th:text="${user.fullName}">Joe Blogs</td>
+                    <td>
+                        <span th:if="${user.enabled}" class="badge bg-success">Enabled</span>
+                        <span th:unless="${user.enabled}" class="badge bg-danger">Disabled</span>
+                    </td>
+                    <td>
+                        <!-- Form to handle the disable action -->
+                        <form th:action="@{/disable-user}" method="post">
+                            <input type="hidden" name="username" th:value="${user.username}" />
+                            <button type="submit" class="btn btn-sm btn-warning"
+                                    th:disabled="${!user.enabled}"
+                                    onclick="return confirm('Are you sure you want to disable this user?')"
+                            >
+                                Disable
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
