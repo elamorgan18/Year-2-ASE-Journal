@@ -4,6 +4,8 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class UserServiceImpl implements UserService {
 
@@ -35,6 +37,10 @@ public class UserServiceImpl implements UserService {
         public UserServiceException(String message, Throwable cause) {
             super(message, cause);
         }
+    }
+
+    public List<User> listAllUsers() {
+        return userRepository.findAllUsers();
     }
 
     public void disableUser(String username) {

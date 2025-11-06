@@ -5,6 +5,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 
 @Repository
 public class UserRepositoryImpl implements UserRepository {
@@ -27,6 +29,14 @@ public class UserRepositoryImpl implements UserRepository {
             user.setEnabled(rs.getBoolean("enabled"));
             return user;
         };
+    }
+
+    @Override
+    public List<User> findAllUsers() {
+        String sql = """
+                SELECT id, username, password, full_name, enabled FROM users ORDER BY username
+                """;
+        return jdbc.query(sql, userMapper);
     }
 
     @Override

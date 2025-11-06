@@ -1,5 +1,7 @@
 package uk.ac.cf.spring.ase_journal_project.users;
 
+import java.util.List;
+
 public interface UserRepository {
 
     void save(User user);
@@ -7,4 +9,6 @@ public interface UserRepository {
     void saveRole(String username, String role);
 
     void disableUser(String username);
+
+    List<User> findAllUsers();
 }
