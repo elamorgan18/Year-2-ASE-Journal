@@ -11,9 +11,9 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
-import uk.ac.cf.spring.ase_journal_project.entry.core.Entry;
-import uk.ac.cf.spring.ase_journal_project.entry.core.EntryService;
-import uk.ac.cf.spring.ase_journal_project.entry.driven.EntryRepositoryImpl;
+import uk.ac.cf.spring.ase_journal_project.entry.Entry;
+import uk.ac.cf.spring.ase_journal_project.entry.EntryService;
+import uk.ac.cf.spring.ase_journal_project.entry.EntryRepositoryImpl;
 
 import java.util.ArrayList;
 import java.util.List;

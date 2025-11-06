@@ -8,8 +8,8 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import uk.ac.cf.spring.ase_journal_project.entry.core.Entry;
-import uk.ac.cf.spring.ase_journal_project.entry.core.EntryServiceImpl;
+import uk.ac.cf.spring.ase_journal_project.entry.Entry;
+import uk.ac.cf.spring.ase_journal_project.entry.EntryServiceImpl;
 
 import java.util.List;
 

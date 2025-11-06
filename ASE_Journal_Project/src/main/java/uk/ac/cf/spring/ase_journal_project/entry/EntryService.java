@@ -1,0 +1,13 @@
+package uk.ac.cf.spring.ase_journal_project.entry;
+
+
+import java.util.List;
+
+public interface EntryService {
+
+    void addEntry(Entry entry);
+    List<Entry> getAllEntries();
+    Entry getEntryById(Long id);
+    void updateEntry(Long id, Entry entry);
+    void deleteEntry(Long id);
+}

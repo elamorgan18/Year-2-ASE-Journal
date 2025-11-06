@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
-import uk.ac.cf.spring.ase_journal_project.entry.core.Entry;
+import uk.ac.cf.spring.ase_journal_project.entry.Entry;
 import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
 

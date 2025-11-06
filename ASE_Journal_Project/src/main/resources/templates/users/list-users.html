@@ -1,117 +1,18 @@
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org" lang="en">-->
-<!--<head>-->
-<!--    <meta charset="UTF-8">-->
-<!--    <title>User Management</title>-->
 
-<!--    &lt;!&ndash; Bootstrap CSS (CDN) &ndash;&gt;-->
-<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">-->
-
-<!--    &lt;!&ndash; Your app CSS &ndash;&gt;-->
-<!--    <link rel="stylesheet" th:href="@{/styles/styles.css}"/>-->
-
-<!--    &lt;!&ndash; Optional fragment (if you use header fragment for bootstrap or metadata) &ndash;&gt;-->
-<!--    <th:block th:replace="~{fragments/header :: bootstrap-css}"></th:block>-->
-
-<!--    <style>-->
-<!--        /* Visual hint for disabled users */-->
-<!--        .disabled-user {-->
-<!--            background-color: #f8d7da; /* light red */-->
-<!--        }-->
-<!--    </style>-->
-<!--</head>-->
-<!--<body class="bg-light">-->
-
-<!--&lt;!&ndash; Optional header fragment &ndash;&gt;-->
-<!--<div th:replace="~{fragments/header :: header}"></div>-->
-
-<!--<div class="container mt-5">-->
-<!--    <div class="card shadow-sm">-->
-<!--        <div class="card-body">-->
-<!--            <h2 class="card-title mb-4 text-center">User Management</h2>-->
-
-<!--            <div class="table-responsive">-->
-<!--                <table class="table table-striped table-hover">-->
-<!--                    <thead class="table-primary">-->
-<!--                    <tr>-->
-<!--                        <th>ID</th>-->
-<!--                        <th>Username</th>-->
-<!--                        <th>Full Name</th>-->
-<!--                        <th>Status</th>-->
-<!--                        <th class="text-center">Action</th>-->
-<!--                    </tr>-->
-<!--                    </thead>-->
-<!--                    <tbody>-->
-<!--                    &lt;!&ndash; Loop through users &ndash;&gt;-->
-<!--                    <tr th:each="user : ${users}"-->
-<!--                        th:classappend="${!user.enabled} ? 'disabled-user' : ''">-->
-<!--                        <td th:text="${user.id}">1</td>-->
-<!--                        <td th:text="${user.username}">joe.blogs</td>-->
-<!--                        <td th:text="${user.fullName}">Joe Blogs</td>-->
-<!--                        <td>-->
-<!--                            <span th:if="${user.enabled}" class="badge bg-success">Enabled</span>-->
-<!--                            <span th:unless="${user.enabled}" class="badge bg-danger">Disabled</span>-->
-<!--                        </td>-->
-<!--                        <td class="text-center">-->
-<!--                            &lt;!&ndash; Disable form (only when enabled) &ndash;&gt;-->
-<!--                            <form th:if="${user.enabled}"-->
-<!--                                  th:action="@{/disable-user}"-->
-<!--                                  method="post"-->
-<!--                                  class="d-inline">-->
-<!--                                <input type="hidden" name="username" th:value="${user.username}" />-->
-<!--                                <button type="submit" class="btn btn-sm btn-warning"-->
-<!--                                        onclick="return confirm('Are you sure you want to disable this user?')">-->
-<!--                                    Disable-->
-<!--                                </button>-->
-<!--                            </form>-->
-
-<!--                            &lt;!&ndash; Enable form (only when disabled) &ndash;&gt;-->
-<!--                            <form th:unless="${user.enabled}"-->
-<!--                                  th:action="@{/enable-user}"-->
-<!--                                  method="post"-->
-<!--                                  class="d-inline">-->
-<!--                                <input type="hidden" name="username" th:value="${user.username}" />-->
-<!--                                <button type="submit" class="btn btn-sm btn-success"-->
-<!--                                        onclick="return confirm('Are you sure you want to enable this user?')">-->
-<!--                                    Enable-->
-<!--                                </button>-->
-<!--                            </form>-->
-<!--                        </td>-->
-<!--                    </tr>-->
-<!--                    &lt;!&ndash; Show message if no users &ndash;&gt;-->
-<!--                    <tr th:if="${#lists.isEmpty(users)}">-->
-<!--                        <td colspan="5" class="text-center text-muted">No users found.</td>-->
-<!--                    </tr>-->
-<!--                    </tbody>-->
-<!--                </table>-->
-<!--            </div>-->
-
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
-
-<!--<div th:replace="~{fragments/footer :: footer}"></div>-->
-
-
-<!--</body>-->
-<!--</html>-->
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
     <title>User Management</title>
 
-    <!-- Bootstrap CSS (CDN) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Your app CSS -->
     <link rel="stylesheet" th:href="@{/styles/styles.css}"/>
 
-    <!-- Optional fragment (if you use header fragment for bootstrap or metadata) -->
+
     <th:block th:replace="~{fragments/header :: bootstrap-css}"></th:block>
 
     <style>
-        /* Visual hint for disabled users */
         .disabled-user {
             background-color: #f8d7da; /* light red */
         }
