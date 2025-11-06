@@ -37,5 +37,9 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    public void disableUser(String username) {
+        userRepository.disableUser(username);
+    }
+
 
 }

@@ -45,6 +45,14 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    public void disableUser(String username) {
+        String sql = """
+                UPDATE users SET enabled = FALSE WHERE username = ?
+                """;
+        jdbc.update(sql, username);
+    }
+
+    @Override
     public void saveRole(String username, String role) {
         try {
             // 1. Find the user's ID based on their username
