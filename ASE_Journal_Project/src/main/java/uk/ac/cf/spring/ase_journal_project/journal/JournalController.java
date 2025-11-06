@@ -11,4 +11,9 @@ public class JournalController {
     public String journal() {
         return "journal/home";
     }
+
+    @GetMapping("/admin/home")
+    public String adminHome() {
+        return "journal/admin-home";
+    }
 }

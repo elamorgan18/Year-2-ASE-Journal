@@ -48,27 +48,70 @@ public class SecurityConfig {
 
     };
 
+//    @Bean
+//    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+//
+//        http
+//                .authorizeHttpRequests(authorize -> authorize
+//                        .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
+//                        .requestMatchers("/list-users", "/disable-user", "/enable-user").hasAuthority("ROLE_ADMIN")
+//                        .anyRequest().authenticated()
+//                )
+//                .formLogin(form -> form
+//                        .loginPage("/login")
+//                        .loginProcessingUrl("/login")
+//                        .failureHandler((request, response, exception) -> {
+//                            // 👇 Detects when a user is disabled
+//                            if (exception instanceof org.springframework.security.authentication.DisabledException) {
+//                                response.sendRedirect("/login?disabled");
+//                            } else {
+//                                response.sendRedirect("/login?error");
+//                            }
+//                        })
+//                        .defaultSuccessUrl("/journal", true)
+//                        .permitAll()
+//                )
+//                .logout(logout -> logout
+//                        .logoutUrl("/logout")
+//                        .logoutSuccessUrl("/login?logout")
+//                        .permitAll()
+//                )
+//                .csrf(AbstractHttpConfigurer::disable);
+//
+//        return http.build();
+//    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-                        .requestMatchers("/list-users", "/disable-user", "/enable-user").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/list-users", "/disable-user", "/enable-user", "/admin/**")
+                        .hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
+                        .successHandler((request, response, authentication) -> {
+                            var authorities = authentication.getAuthorities();
+                            boolean isAdmin = authorities.stream()
+                                    .anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN"));
+
+                            if (isAdmin) {
+                                response.sendRedirect("/admin/home");
+                            } else {
+                                response.sendRedirect("/journal");
+                            }
+                        })
                         .failureHandler((request, response, exception) -> {
-                            // 👇 Detects when a user is disabled
                             if (exception instanceof org.springframework.security.authentication.DisabledException) {
                                 response.sendRedirect("/login?disabled");
                             } else {
                                 response.sendRedirect("/login?error");
                             }
                         })
-                        .defaultSuccessUrl("/journal", true)
                         .permitAll()
                 )
                 .logout(logout -> logout
@@ -80,6 +123,7 @@ public class SecurityConfig {
 
         return http.build();
     }
+
 
 //    private LogoutHandler logoutHandler() {
 //        return new CustomLogoutHandler();
