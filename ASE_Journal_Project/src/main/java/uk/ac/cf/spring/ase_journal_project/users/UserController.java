@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Controller
 public class UserController {
 
@@ -58,8 +61,14 @@ public class UserController {
 
 
     @PostMapping("/disable-user")
-    public String disableUserSubmit(@RequestParam String username) {
-        userService.disableUser(username);
+    public String disableUserSubmit(@RequestParam Long id) {
+        userService.disableUser(id);
+        return "redirect:/list-users";
+    }
+
+    @PostMapping("/enable-user")
+    public String enableUserSubmit(@RequestParam Long id) {
+        userService.enableUser(id);
         return "redirect:/list-users";
     }
 }

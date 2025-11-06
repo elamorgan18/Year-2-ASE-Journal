@@ -41,6 +41,7 @@ public class UserRepositoryImpl implements UserRepository {
         return jdbc.query(sql, userMapper);
     }
 
+
     @Override
     public void save(User user) {
         String sql = """
@@ -57,19 +58,19 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public void disableUser(String username) {
+    public void disableUser(Long id) {
         String sql = """
-                UPDATE users SET enabled = 0 WHERE username = ?
+                UPDATE users SET enabled = 0 WHERE id = ?
                 """;
-        jdbc.update(sql, username);
+        jdbc.update(sql, id);
     }
 
     @Override
-    public void enableUser(String username) {
+    public void enableUser(Long id) {
         String sql = """
-                UPDATE users SET enabled = 1 WHERE username = ?
+                UPDATE users SET enabled = 1 WHERE id = ?
                 """;
-        jdbc.update(sql, username);
+        jdbc.update(sql, id);
     }
 
     @Override

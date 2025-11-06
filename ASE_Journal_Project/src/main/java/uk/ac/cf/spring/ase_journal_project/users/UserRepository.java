@@ -8,9 +8,9 @@ public interface UserRepository {
 
     void saveRole(String username, String role);
 
-    void disableUser(String username);
+    void disableUser(Long id);
 
-    void enableUser(String username);
+    void enableUser(Long id);
 
     List<User> findAllUsers();
 }

@@ -6,9 +6,9 @@ public interface UserService {
 
     void addUser(User user);
 
-    void disableUser(String user);
+    void disableUser(Long id);
 
     List<User> listAllUsers();
 
-    void enableUser(String user);
+    void enableUser(Long id);
 }

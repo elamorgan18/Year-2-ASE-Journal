@@ -43,12 +43,12 @@ public class UserServiceImpl implements UserService {
         return userRepository.findAllUsers();
     }
 
-    public void disableUser(String username) {
-        userRepository.disableUser(username);
+    public void disableUser(Long id) {
+        userRepository.disableUser(id);
     }
 
-    public void enableUser(String username) {
-        userRepository.enableUser(username);
+    public void enableUser(Long id) {
+        userRepository.enableUser(id);
     }
 
 
