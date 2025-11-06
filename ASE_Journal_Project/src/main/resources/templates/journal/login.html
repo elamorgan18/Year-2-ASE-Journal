@@ -22,6 +22,11 @@
                 You have been successfully logged out.
             </div>
 
+            <!-- Display disabled account -->
+            <div th:if="${param.disabled}" class="alert alert-warning p-2 mb-3" role="alert">
+                Your account has been disabled. Please contact an administrator.
+            </div>
+
             <!-- The Spring Security Login Form -->
             <form th:action="@{/login}" method="post">
 

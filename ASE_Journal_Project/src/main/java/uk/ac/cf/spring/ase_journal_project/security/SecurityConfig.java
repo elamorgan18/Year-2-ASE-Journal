@@ -42,7 +42,8 @@ public class SecurityConfig {
             "/images/**",
             "/scripts/**",
             "/styles/**",
-            "/login/**"
+            "/login/**",
+            "/create-user"
 
 
     };
@@ -51,31 +52,30 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
-                // 1. Configure Request Authorization (Who can access what)
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/create-user").permitAll()
-                        .requestMatchers("/list-users").permitAll()
-                        .requestMatchers("/disable-user").permitAll()
-                        .requestMatchers("/enable-user").permitAll()
-                        // Allow static resources, home, and login page to be accessed by anyone
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-                        // All other requests only require successful login (authentication)
+                        .requestMatchers("/list-users", "/disable-user", "/enable-user").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
-                // 2. Configure Form-Based Login
                 .formLogin(form -> form
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
-                        // Redirects successfully logged-in users to /journal
+                        .failureHandler((request, response, exception) -> {
+                            // 👇 Detects when a user is disabled
+                            if (exception instanceof org.springframework.security.authentication.DisabledException) {
+                                response.sendRedirect("/login?disabled");
+                            } else {
+                                response.sendRedirect("/login?error");
+                            }
+                        })
                         .defaultSuccessUrl("/journal", true)
-                )
-                // 3. Configure Logout
-                .logout(logout -> logout
-                        .logoutUrl("/logout")       // Default URL to trigger logout
-                        .logoutSuccessUrl("/login?logout") // Redirect after successful logout
                         .permitAll()
                 )
-                // 4. Disable CSRF for simplified testing
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/login?logout")
+                        .permitAll()
+                )
                 .csrf(AbstractHttpConfigurer::disable);
 
         return http.build();
