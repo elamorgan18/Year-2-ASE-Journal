@@ -9,4 +9,6 @@ public interface UserService {
     void disableUser(String user);
 
     List<User> listAllUsers();
+
+    void enableUser(String user);
 }

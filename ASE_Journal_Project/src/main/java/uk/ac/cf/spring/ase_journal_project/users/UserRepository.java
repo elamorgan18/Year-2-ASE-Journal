@@ -10,5 +10,7 @@ public interface UserRepository {
 
     void disableUser(String username);
 
+    void enableUser(String username);
+
     List<User> findAllUsers();
 }
