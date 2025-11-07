@@ -28,9 +28,6 @@ public class CreateUserTests {
     private JdbcTemplate jdbc;
 
     @Autowired
-    private UserRepositoryImpl userRepositoryImpl;
-
-    @Autowired
     private MockMvc mvc;
 
     @Test
@@ -43,7 +40,8 @@ public class CreateUserTests {
         mvc.perform(post("/create-user")
                         .param("username", "integration_user")
                         .param("password", "securepassword123")
-                        .param("fullName", "Integration User"))
+                        .param("fullName", "Integration User")
+                        .param("email", "user@hotmail.com"))
                 // Then I should be redirected to /journal
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/journal"));
@@ -55,6 +53,7 @@ public class CreateUserTests {
                     u.setUsername(rs.getString("username"));
                     u.setPassword(rs.getString("password"));
                     u.setFullName(rs.getString("full_name"));
+                    u.setEmail(rs.getString("email"));
                     return u;
                 }
         );

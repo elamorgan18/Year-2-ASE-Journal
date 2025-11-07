@@ -48,39 +48,6 @@ public class SecurityConfig {
 
     };
 
-//    @Bean
-//    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-//
-//        http
-//                .authorizeHttpRequests(authorize -> authorize
-//                        .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-//                        .requestMatchers("/list-users", "/disable-user", "/enable-user").hasAuthority("ROLE_ADMIN")
-//                        .anyRequest().authenticated()
-//                )
-//                .formLogin(form -> form
-//                        .loginPage("/login")
-//                        .loginProcessingUrl("/login")
-//                        .failureHandler((request, response, exception) -> {
-//                            // 👇 Detects when a user is disabled
-//                            if (exception instanceof org.springframework.security.authentication.DisabledException) {
-//                                response.sendRedirect("/login?disabled");
-//                            } else {
-//                                response.sendRedirect("/login?error");
-//                            }
-//                        })
-//                        .defaultSuccessUrl("/journal", true)
-//                        .permitAll()
-//                )
-//                .logout(logout -> logout
-//                        .logoutUrl("/logout")
-//                        .logoutSuccessUrl("/login?logout")
-//                        .permitAll()
-//                )
-//                .csrf(AbstractHttpConfigurer::disable);
-//
-//        return http.build();
-//    }
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 

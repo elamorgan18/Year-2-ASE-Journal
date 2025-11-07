@@ -37,7 +37,9 @@ public class CreateUserTests {
         MvcResult result = mvc.perform(post("/create-user")
                         .param("username", "joe.morgan12345")
                         .param("password", "securepassword123")
-                        .param("fullName", "Joe Morgan"))
+                        .param("fullName", "Joe Morgan")
+                        .param("email", "joe@hotmail.com"))
+
                 .andDo(print())
                 .andExpect(status().is3xxRedirection())
                 .andReturn();
@@ -56,7 +58,8 @@ public class CreateUserTests {
         mvc.perform(post("/create-user")
                         .param("username", "")
                         .param("password", "password1234")
-                        .param("fullName", "Joe Morgan"))
+                        .param("fullName", "Joe Morgan")
+                        .param("email", "joe@hotmail.com"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(view().name("users/create-user"));
@@ -69,7 +72,8 @@ public class CreateUserTests {
         mvc.perform(post("/create-user")
                         .param("username", "joe.morgan123")
                         .param("password", "")
-                        .param("fullName", "Joe Morgan"))
+                        .param("fullName", "Joe Morgan")
+                        .param("email", "joe@hotmail.com"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(view().name("users/create-user"));
@@ -82,7 +86,22 @@ public class CreateUserTests {
         mvc.perform(post("/create-user")
                         .param("username", "joe.morgan123")
                         .param("password", "password1234")
-                        .param("fullName", ""))
+                        .param("fullName", "")
+                        .param("email", "joe@hotmail.com"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(view().name("users/create-user"));
+
+        verify(userService, never()).addUser(any(User.class));
+    }
+
+    @Test
+    public void shouldReturnFormIfNoEmailAndValidationFails() throws Exception {
+        mvc.perform(post("/create-user")
+                        .param("username", "joe.morgan123")
+                        .param("password", "password1234")
+                        .param("fullName", "Joe Morgan")
+                        .param("email", ""))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(view().name("users/create-user"));
@@ -98,7 +117,8 @@ public class CreateUserTests {
         mvc.perform(post("/create-user")
                         .param("username", "existingUser")
                         .param("password", "securepassword")
-                        .param("fullName", "Existing User"))
+                        .param("fullName", "Existing User")
+                        .param("email", "joe@hotmail.com"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(view().name("users/create-user"));

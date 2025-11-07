@@ -35,7 +35,7 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public List<User> findAllUsers() {
         String sql = """
-                SELECT id, username, password, full_name, enabled FROM users
+                SELECT id, username, password, full_name, email, enabled FROM users
                 WHERE id NOT IN (SELECT user_id FROM users_roles WHERE role_id = 2)
                 ORDER BY id ASC
                 """;

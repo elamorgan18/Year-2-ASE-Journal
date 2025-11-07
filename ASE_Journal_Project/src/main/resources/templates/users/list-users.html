@@ -35,6 +35,7 @@
                         <th>ID</th>
                         <th>Username</th>
                         <th>Full Name</th>
+                        <th>Email</th>
                         <th>Status</th>
                         <th class="text-center">Action</th>
                     </tr>
@@ -46,6 +47,7 @@
                         <td th:text="${user.id}">1</td>
                         <td th:text="${user.username}">joe.blogs</td>
                         <td th:text="${user.fullName}">Joe Blogs</td>
+                        <td th:text="${user.email}">email@google.com</td>
                         <td>
                             <span th:if="${user.enabled}" class="badge bg-success">Enabled</span>
                             <span th:unless="${user.enabled}" class="badge bg-danger">Disabled</span>

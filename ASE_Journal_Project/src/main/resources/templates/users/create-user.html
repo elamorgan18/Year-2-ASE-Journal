@@ -32,6 +32,12 @@
                 <div th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" class="error"></div>
             </div>
 
+            <div>
+                <label for="email">Email:</label>
+                <input type="text" id="email" th:field="*{email}" placeholder="Enter your email" required />
+                <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></div>
+            </div>
+
             <button type="submit">Register</button>
 
             <div class="text-center">

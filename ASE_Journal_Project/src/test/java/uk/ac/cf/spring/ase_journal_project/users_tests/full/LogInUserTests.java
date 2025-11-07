@@ -34,7 +34,7 @@ public class LogInUserTests {
     @Test
     public void shouldLoginSuccessfullyWithValidCredentials() throws Exception {
         // Given a user exists in the database
-        User user = new User("valid_user", passwordEncoder.encode("mypassword"), "Valid User");
+        User user = new User("valid_user", passwordEncoder.encode("mypassword"), "Valid User", "Email@google.com");
         user.setEnabled(true);
         userRepository.save(user);
         userRepository.saveRole("valid_user", "ROLE_USER");

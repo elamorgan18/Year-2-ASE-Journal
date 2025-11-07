@@ -33,6 +33,7 @@ public class CreateUserTests {
         user.setUsername("joe.morgan");
         user.setPassword("plainPassword");
         user.setFullName("Joe Morgan");
+        user.setEmail("Joe.morgan@hotmail.com");
 
         when(passwordEncoder.encode("plainPassword")).thenReturn("encodedPassword");
 
@@ -54,6 +55,7 @@ public class CreateUserTests {
         user.setUsername("existing_user");
         user.setPassword("pass123");
         user.setFullName("Existing User");
+        user.setEmail("user@hotmail.com");
 
         when(passwordEncoder.encode(any())).thenReturn("encodedPassword");
         doThrow(new org.springframework.dao.DataIntegrityViolationException("Duplicate"))
@@ -74,6 +76,7 @@ public class CreateUserTests {
         incompleteUser.setUsername("");
         incompleteUser.setPassword(null);
         incompleteUser.setFullName("");
+        incompleteUser.setEmail("");
 
         assertThrows(IllegalArgumentException.class, () -> {
             if (incompleteUser.getUsername() == null || incompleteUser.getUsername().isBlank() ||

@@ -184,7 +184,8 @@ body {
 
 #username,
 #password,
-#fullName {
+#fullName,
+#email {
     height: 30px;
     margin: 8px;
     padding-left: 8px;
