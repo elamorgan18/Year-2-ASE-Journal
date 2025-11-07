@@ -3,7 +3,6 @@ package uk.ac.cf.spring.ase_journal_project.users_tests.mockrepo;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import uk.ac.cf.spring.ase_journal_project.users.User;
 import uk.ac.cf.spring.ase_journal_project.users.UserRepositoryImpl;
 import uk.ac.cf.spring.ase_journal_project.users.UserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
