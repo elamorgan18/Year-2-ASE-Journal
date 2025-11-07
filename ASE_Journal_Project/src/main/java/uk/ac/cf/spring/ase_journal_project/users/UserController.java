@@ -23,7 +23,7 @@ public class UserController {
 
     @GetMapping("/create-user")
     public String createUserForm(Model model) {
-        model.addAttribute("user", new User(null, null, null));
+        model.addAttribute("user", new User(null, null, null, null));
         return "users/create-user";
     }
 
@@ -32,13 +32,13 @@ public class UserController {
     public String createUserSubmit(@Valid @ModelAttribute("user") User user,
                                    BindingResult bindingResult,
                                    Model model) {
-        // 1. Check for basic validation errors (e.g., @Valid annotations on the User object)
+        // Check for basic validation errors (@Valid annotations on the User object)
         if (bindingResult.hasErrors()) {
             return "users/create-user";
         }
 
         try {
-            // 2. Attempt to save the user, which includes encoding the password and setting roles
+            // Attempt to save the user, which includes encoding the password and setting roles
             userService.addUser(user);
             // Success redirect
             return "redirect:/journal";
