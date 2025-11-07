@@ -15,26 +15,26 @@
 
             <div>
                 <label for="username">Username:</label>
-                <input type="text" id="username" th:field="*{username}" placeholder="Enter username" required />
+                <input type="text" id="username" th:field="*{username}" placeholder="Enter username"/>
                 <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="error"></div>
             </div>
 
             <div>
                 <label for="password">Password:</label>
-                <input type="password" id="password" th:field="*{password}" placeholder="Enter password" required minlength="6" />
+                <input type="password" id="password" th:field="*{password}" placeholder="Enter password" />
                 <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error"></div>
             </div>
 
 
             <div>
                 <label for="fullName">Full Name:</label>
-                <input type="text" id="fullName" th:field="*{fullName}" placeholder="Enter full name" required />
+                <input type="text" id="fullName" th:field="*{fullName}" placeholder="Enter full name" />
                 <div th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" class="error"></div>
             </div>
 
             <div>
                 <label for="email">Email:</label>
-                <input type="text" id="email" th:field="*{email}" placeholder="Enter your email" required />
+                <input type="text" id="email" th:field="*{email}" placeholder="Enter your email"/>
                 <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></div>
             </div>
 
