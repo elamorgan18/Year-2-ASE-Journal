@@ -23,6 +23,7 @@ CREATE TABLE users (
                        username VARCHAR(50) NOT NULL UNIQUE,
                        password VARCHAR(255) NOT NULL,
                        full_name VARCHAR(100) NULL,
+                       email VARCHAR(255) UNIQUE,
                        enabled BOOLEAN NOT NULL DEFAULT TRUE,-- 1=enabled, 0=disabled
                        PRIMARY KEY (id)
 );

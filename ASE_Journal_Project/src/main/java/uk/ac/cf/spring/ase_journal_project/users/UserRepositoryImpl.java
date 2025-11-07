@@ -26,6 +26,7 @@ public class UserRepositoryImpl implements UserRepository {
             user.setUsername(rs.getString("username"));
             user.setPassword(rs.getString("password"));
             user.setFullName(rs.getString("full_name"));
+            user.setEmail(rs.getString("email"));
             user.setEnabled(rs.getBoolean("enabled"));
             return user;
         };
@@ -45,13 +46,14 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public void save(User user) {
         String sql = """
-                INSERT INTO users (username, password, full_name, enabled)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO users (username, password, full_name, email, enabled)
+                VALUES (?, ?, ?, ?, ?)
                 """;
         jdbc.update(sql,
                 user.getUsername(),
                 user.getPassword(),
                 user.getFullName(),
+                user.getEmail(),
                 user.isEnabled());
 
 
