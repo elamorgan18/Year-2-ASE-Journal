@@ -21,13 +21,17 @@ public class User {
     @NotBlank
     private String fullName;
 
+    @NotBlank
+    private String email;
+
 
     private boolean enabled = true;
 
 
-    public User(String username, String password, String fullName) {
+    public User(String username, String password, String fullName, String email) {
         this.username = username;
         this.password = password;
         this.fullName = fullName;
+        this.email = email;
     }
 }

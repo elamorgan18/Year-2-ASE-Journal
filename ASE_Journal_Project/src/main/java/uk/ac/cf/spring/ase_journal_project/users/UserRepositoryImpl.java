@@ -36,7 +36,7 @@ public class UserRepositoryImpl implements UserRepository {
         String sql = """
                 SELECT id, username, password, full_name, enabled FROM users
                 WHERE id NOT IN (SELECT user_id FROM users_roles WHERE role_id = 2)
-                ORDER BY username
+                ORDER BY id ASC
                 """;
         return jdbc.query(sql, userMapper);
     }
