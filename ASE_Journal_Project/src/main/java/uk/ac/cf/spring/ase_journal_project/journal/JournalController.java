@@ -12,11 +12,13 @@ public class JournalController {
     @GetMapping("/journal")
     public String journal(Model model) {
         model.addAttribute("modules", ModuleEnum.values());
+        model.addAttribute("currentPath", "/journal");
         return "journal/home";
     }
 
     @GetMapping("/admin/home")
-    public String adminHome() {
+    public String adminHome(Model model) {
+        model.addAttribute("currentPath", "/admin/home");
         return "journal/admin-home";
     }
 }
