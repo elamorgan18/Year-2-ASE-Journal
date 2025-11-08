@@ -51,24 +51,13 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-//        http
-//                .authorizeHttpRequests(authorize -> authorize
-//                        .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-//                        .requestMatchers("/list-users", "/disable-user", "/enable-user", "/admin/**")
-//                        .hasAuthority("ROLE_ADMIN")
-//                        .anyRequest().authenticated()
-//
-////                        .requestMatchers("/create-entry")
-////                        .hasAuthority("ROLE_USER")
-////                        .anyRequest().authenticated()
-//                )
 
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
                         .requestMatchers("/list-users", "/disable-user", "/enable-user", "/admin/**")
                         .hasAuthority("ROLE_ADMIN")
-                        .requestMatchers("/create-entry", "/view-entries")
+                        .requestMatchers("/create-entry", "/view-entries", "/entries/module/{moduleName}", "single-entry/{id}", "/single-entry/edit/{id}", "/edit-entry/{id}", "/delete-entry/{id}" )
                         .hasAuthority("ROLE_USER")
                         .anyRequest().authenticated()
                 )

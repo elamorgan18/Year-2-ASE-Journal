@@ -1,0 +1,28 @@
+<div th:fragment="moduleEntriesFragment">
+  <div class="container my-5 entries-container">
+    <h1 class="text-center mb-4 entries-heading">Entries for this Module</h1>
+
+    <div th:if="${entries.isEmpty()}">
+      <p class="text-center text-muted fs-5">No entries found for this module.</p>
+    </div>
+
+    <div class="row g-4 align-items-stretch" th:if="${!entries.isEmpty()}">
+      <div th:each="entry : ${entries}" class="col-md-4">
+        <div class="entry-card h-100 w-100 d-flex flex-column">
+          <h2 class="entry-title" th:text="${entry.title}">Entry Title</h2>
+
+          <p class="entry-meta">
+            <span class="entry-module" th:text="'Module: ' + ${entry.moduleDescription}">Module</span><br />
+            <span class="entry-week" th:text="${entry.weekDescription}">Week</span><br />
+            <span class="entry-confidence" th:text="'Confidence: ' + ${entry.confidenceDescription}">Confidence</span>
+          </p>
+
+          <div class="entry-actions mt-auto">
+            <a th:href="@{'/single-entry/' + ${entry.id}}" class="btn btn-primary btn-view">View</a>
+            <a th:href="@{'/single-entry/edit/' + ${entry.id}}" class="btn btn-secondary btn-edit ms-2">Edit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

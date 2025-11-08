@@ -22,6 +22,14 @@ public class EntryController {
         this.entryService = entryService;
     }
 
+    @GetMapping("/entries/module/{moduleName}")
+    public String getEntriesByModule(@PathVariable String moduleName, Model model) {
+        ModuleEnum module = ModuleEnum.valueOf(moduleName.toUpperCase().replace(" ", "_"));
+        List<Entry> entries = entryService.getEntriesByModuleForUser(module);
+        model.addAttribute("entries", entries);
+        return "entry/module-entries :: moduleEntriesFragment";
+    }
+
     @GetMapping("/create-entry")
     public String showCreateEntryForm(Model model) {
         Entry entry = new Entry(1L,"", null, null, "", "", null, null);

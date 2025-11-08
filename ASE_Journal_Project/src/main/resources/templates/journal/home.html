@@ -7,16 +7,39 @@
 </head>
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
-    <div class = "home-container">
-        <div th:replace="~{fragments/header :: bootstrap-css}"></div>
-        <h1>My ASE Reflective Journal</h1>
-        <p>Document your studies and your understanding within Applied Software Engineering.</p>
 
-        <div class = "button-row">
-            <a href="/create-entry" class="button-link">Create An Entry</a>
-            <a href="/view-entries" class="button-link">View All My Entries</a>
-        </div>
+<div class="home-container">
+    <h1>My ASE Reflective Journal</h1>
+    <p>Document your studies and your understanding within Applied Software Engineering.</p>
+
+    <div class="button-row">
+        <a href="/create-entry" class="button-link">Create An Entry</a>
+        <a href="/view-entries" class="button-link">View All My Entries</a>
     </div>
-    <div th:replace="fragments/footer :: footer"></div>
+    <br>
+    <br>
+
+    <h1>My Modules</h1>
+    <p>View my entries per module and review your learning and confidence</p>
+    <div class="button-row">
+        <button
+                th:each="module : ${modules}"
+                th:text="${module.description}"
+                th:attr="data-module=${module.name()}"
+                class="button-link-modules module-btn">
+        </button>
+    </div>
+
+    <hr>
+
+    <div id="entries-container">
+        <!-- Entries will be loaded here dynamically -->
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/journal.js}"></script>
 </body>
 </html>
+

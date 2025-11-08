@@ -120,8 +120,19 @@ body {
     flex-wrap: wrap;
 }
 
+
 .button-link {
     background-color: #4b0082;
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.button-link-modules {
+    background-color: #005982;
     color: white;
     text-decoration: none;
     padding: 0.8rem 1.6rem;
