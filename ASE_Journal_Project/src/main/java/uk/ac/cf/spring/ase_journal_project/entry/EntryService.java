@@ -11,4 +11,5 @@ public interface EntryService {
     Entry getEntryById(Long id);
     void updateEntry(Long id, Entry entry);
     void deleteEntry(Long id);
+    List<Entry> getEntriesByModuleForUser(ModuleEnum module, Long userId);
 }

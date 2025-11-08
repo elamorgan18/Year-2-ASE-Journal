@@ -56,4 +56,9 @@ public class EntryServiceImpl implements EntryService {
         entryRepository.delete(id);
     }
 
+    //get all entries per module for each user
+    public List<Entry> getEntriesByModuleForUser(ModuleEnum module, Long userId) {
+        return entryRepository.findAllByModuleAndUserId(module, userId);
+    }
+
 }
