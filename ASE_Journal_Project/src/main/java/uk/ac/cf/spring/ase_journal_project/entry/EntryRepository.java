@@ -10,5 +10,6 @@ public interface EntryRepository {
     void update(Long id, Entry entry);
     void delete(Long id);
     List<Entry> findAllByUserId(Long id);
+    List<Entry> findAllByModuleAndUserId(ModuleEnum module, Long userId);
 
 }

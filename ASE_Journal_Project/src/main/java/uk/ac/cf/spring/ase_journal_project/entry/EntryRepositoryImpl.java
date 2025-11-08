@@ -93,5 +93,13 @@ public class EntryRepositoryImpl implements EntryRepository {
         String sql = "SELECT * FROM entry WHERE id = ?";
         return jdbc.queryForObject(sql, entryMapper, id);
     }
+
+    @Override
+    public List<Entry> findAllByModuleAndUserId(ModuleEnum module, Long userId) {
+        String sql = """
+            SELECT * FROM entry WHERE module = ? AND user_id = ? ORDER BY date_created DESC
+            """;
+        return jdbc.query(sql, entryMapper, module.name(), userId);
+    }
 }
 
