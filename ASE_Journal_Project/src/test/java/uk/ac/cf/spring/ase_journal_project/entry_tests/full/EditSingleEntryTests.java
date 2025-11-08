@@ -23,7 +23,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
-@WithMockUser(username = "admin_user", roles = {"ADMIN", "USER"})
+@WithMockUser(username = "standard_user", roles = "USER")
 public class EditSingleEntryTests {
 
     @Autowired

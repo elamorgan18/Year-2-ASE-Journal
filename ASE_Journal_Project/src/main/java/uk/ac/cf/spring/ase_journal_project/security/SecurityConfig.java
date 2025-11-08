@@ -51,13 +51,28 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
+//        http
+//                .authorizeHttpRequests(authorize -> authorize
+//                        .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
+//                        .requestMatchers("/list-users", "/disable-user", "/enable-user", "/admin/**")
+//                        .hasAuthority("ROLE_ADMIN")
+//                        .anyRequest().authenticated()
+//
+////                        .requestMatchers("/create-entry")
+////                        .hasAuthority("ROLE_USER")
+////                        .anyRequest().authenticated()
+//                )
+
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
                         .requestMatchers("/list-users", "/disable-user", "/enable-user", "/admin/**")
                         .hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/create-entry", "/view-entries")
+                        .hasAuthority("ROLE_USER")
                         .anyRequest().authenticated()
                 )
+
                 .formLogin(form -> form
                         .loginPage("/login")
                         .loginProcessingUrl("/login")

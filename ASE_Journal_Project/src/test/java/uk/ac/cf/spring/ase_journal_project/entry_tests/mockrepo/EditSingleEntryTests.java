@@ -35,11 +35,11 @@ public class EditSingleEntryTests {
 
         // original entry
         Entry originalEntry = new Entry(entryId, "This is a Change Test", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_4,
-                "Original content", "Original questions", ConfidenceEnum.MEDIUM);
+                "Original content", "Original questions", ConfidenceEnum.MEDIUM, 102L);
 
         // updated entry - everything has changed
         Entry updatedEntry = new Entry(entryId, "This is the Updated version", ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_8,
-                "Updated content", "Updated questions", ConfidenceEnum.HIGH);
+                "Updated content", "Updated questions", ConfidenceEnum.HIGH, 102L);
 
         // update
         entryService.updateEntry(entryId, updatedEntry);
@@ -77,7 +77,7 @@ public class EditSingleEntryTests {
     public void testUpdateEntryWithInvalidId() {
         Long invalidId = 999L;
         Entry updatedEntry = new Entry(invalidId, "Invalid Update", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_1,
-                "Content", "Questions", ConfidenceEnum.LOW);
+                "Content", "Questions", ConfidenceEnum.LOW, 102L);
 
         // simulate repository throwing exception or doing nothing
         Mockito.doThrow(new RuntimeException("Entry not found")).when(entryRepositoryImpl).update(invalidId, updatedEntry);

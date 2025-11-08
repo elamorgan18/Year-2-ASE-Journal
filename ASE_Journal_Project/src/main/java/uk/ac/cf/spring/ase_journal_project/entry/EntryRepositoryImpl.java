@@ -29,7 +29,8 @@ public class EntryRepositoryImpl implements EntryRepository {
                     WeekEnum.valueOf(rs.getString("week")),
                     rs.getString("content"),
                     rs.getString("questions"),
-                    ConfidenceEnum.valueOf(rs.getString("confidence"))
+                    ConfidenceEnum.valueOf(rs.getString("confidence")),
+                    rs.getLong("user_id")
             );
             entry.setId(rs.getLong("id"));
             entry.setDateCreated(rs.getTimestamp("date_created").toLocalDateTime());
@@ -38,11 +39,16 @@ public class EntryRepositoryImpl implements EntryRepository {
         };
     }
 
+    public List<Entry> findAllByUserId(Long userId) {
+        String sql = "SELECT * FROM entry WHERE user_id = ? ORDER BY date_created DESC";
+        return jdbc.query(sql, entryMapper, userId);
+    }
+
     @Override
     public void save(Entry entry) {
         String sql = """
-            INSERT INTO entry (title, module, week, content, questions, date_created, confidence)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO entry (title, module, week, content, questions, date_created, confidence, user_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """;
         jdbc.update(sql,
                 entry.getTitle(),
@@ -51,7 +57,8 @@ public class EntryRepositoryImpl implements EntryRepository {
                 entry.getContent(),
                 entry.getQuestions(),
                 LocalDateTime.now(),
-                entry.getConfidence().name());
+                entry.getConfidence().name(),
+                entry.getUserId());
     }
 
     @Override

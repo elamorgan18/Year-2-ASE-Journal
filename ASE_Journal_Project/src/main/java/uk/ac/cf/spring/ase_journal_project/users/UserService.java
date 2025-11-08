@@ -6,6 +6,8 @@ public interface UserService {
 
     void addUser(User user);
 
+    Long getCurrentUserId();
+
     void disableUser(Long id);
 
     List<User> listAllUsers();

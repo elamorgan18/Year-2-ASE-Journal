@@ -13,4 +13,6 @@ public interface UserRepository {
     void enableUser(Long id);
 
     List<User> findAllUsers();
+
+    Long findIdByUsername(String username);
 }

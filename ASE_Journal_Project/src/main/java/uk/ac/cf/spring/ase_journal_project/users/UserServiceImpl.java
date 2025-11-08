@@ -1,6 +1,8 @@
 package uk.ac.cf.spring.ase_journal_project.users;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -8,6 +10,7 @@ import java.util.List;
 
 @Service
 public class UserServiceImpl implements UserService {
+
 
     private final UserRepositoryImpl userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -30,6 +33,12 @@ public class UserServiceImpl implements UserService {
             String message = "This username is already taken. Please choose another.";
             throw new UserServiceException(message, e);
         }
+    }
+
+    public Long getCurrentUserId() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth.getName();
+        return userRepository.findIdByUsername(username);
     }
 
 

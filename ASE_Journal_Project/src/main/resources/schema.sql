@@ -7,17 +7,6 @@ DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS roles;
 DROP TABLE IF EXISTS entry;
 
-CREATE TABLE entry (
-                       id BIGINT AUTO_INCREMENT PRIMARY KEY,
-                       title VARCHAR(255) NOT NULL,
-                       module VARCHAR(50),
-                       week VARCHAR(50),
-                       content TEXT,
-                       questions TEXT,
-                       date_created DATETIME DEFAULT CURRENT_TIMESTAMP,
-                       confidence VARCHAR(50)
-);
-
 CREATE TABLE users (
                        id BIGINT NOT NULL AUTO_INCREMENT,
                        username VARCHAR(50) NOT NULL UNIQUE,
@@ -56,3 +45,17 @@ FROM
     users_roles ur ON u.id = ur.user_id
         INNER JOIN
     roles r ON ur.role_id = r.id;
+
+
+CREATE TABLE entry (
+                       id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                       title VARCHAR(255) NOT NULL,
+                       module VARCHAR(50),
+                       week VARCHAR(50),
+                       content TEXT,
+                       questions TEXT,
+                       date_created DATETIME DEFAULT CURRENT_TIMESTAMP,
+                       confidence VARCHAR(50),
+                       user_id BIGINT NOT NULL,
+                       CONSTRAINT fk_entries_user FOREIGN KEY (user_id) REFERENCES users(id)
+);

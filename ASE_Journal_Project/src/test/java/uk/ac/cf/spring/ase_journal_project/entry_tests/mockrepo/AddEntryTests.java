@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.Entry;
@@ -18,6 +19,7 @@ import static org.mockito.Mockito.verify;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@WithMockUser(username = "standard_user", roles = "USER")
 public class AddEntryTests {
 
     @Autowired
@@ -38,7 +40,8 @@ public class AddEntryTests {
                 WeekEnum.WEEK_2,
                 "I was taught not to trust Cookies on the trains wifi!",
                 "What is your favorite color?",
-                ConfidenceEnum.HIGH
+                ConfidenceEnum.HIGH,
+                102L
         );
 
         entryService.addEntry(entry);

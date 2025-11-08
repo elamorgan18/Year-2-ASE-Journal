@@ -42,6 +42,13 @@ public class UserRepositoryImpl implements UserRepository {
         return jdbc.query(sql, userMapper);
     }
 
+    public Long findIdByUsername(String username) {
+        String sql = """
+                SELECT id FROM users WHERE username = ?
+                """;
+        return jdbc.queryForObject(sql, Long.class, username);
+    }
+
 
     @Override
     public void save(User user) {

@@ -27,7 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
-@WithMockUser(username = "admin_user", roles = {"ADMIN", "USER"})
+@WithMockUser(username = "standard_user", roles = "USER")
 public class ViewEntriesTests {
 
     @MockitoBean
@@ -39,14 +39,14 @@ public class ViewEntriesTests {
     @Test
     public void testViewEntriesMockingService() throws Exception {
 
-        // mock 9 entries
+        // mock entries
         List<Entry> mockEntries = new ArrayList<>();
         for (int i = 1; i <= 3; i++) {
-            Entry entry = new Entry((long) i,"Entry " + i, ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Content " + i, "Questions " + i, ConfidenceEnum.HIGH);
+            Entry entry = new Entry((long) i,"Entry " + i, ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Content " + i, "Questions " + i, ConfidenceEnum.HIGH, 102L);
             mockEntries.add(entry);
         }
 
-        Mockito.when(entryServiceImpl.getAllEntries()).thenReturn(mockEntries);
+        Mockito.when(entryServiceImpl.getEntriesForCurrentUser()).thenReturn(mockEntries);
 
         MvcResult result = mvc
                 .perform(get("/view-entries"))
@@ -54,7 +54,7 @@ public class ViewEntriesTests {
                 .andExpect(status().isOk())
                 .andReturn();
 
-        Mockito.verify(entryServiceImpl).getAllEntries();
+        Mockito.verify(entryServiceImpl).getEntriesForCurrentUser();
 
         String content = result.getResponse().getContentAsString();
 

@@ -7,6 +7,7 @@ public interface EntryService {
 
     void addEntry(Entry entry);
     List<Entry> getAllEntries();
+    List<Entry> getEntriesForCurrentUser();
     Entry getEntryById(Long id);
     void updateEntry(Long id, Entry entry);
     void deleteEntry(Long id);

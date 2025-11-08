@@ -25,7 +25,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testMissingTitleTriggersResolvedMessage() {
 
-        Entry entry = new Entry(1L,"", ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Test content", "Test questions", ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L,"", ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Test content", "Test questions", ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
 
@@ -44,7 +44,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testTitleTooLong() {
 
-        Entry entry = new Entry(1L, "A".repeat(51), ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Test content", "Test questions", ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L, "A".repeat(51), ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Test content", "Test questions", ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Title cannot exceed 50 characters")));
@@ -54,7 +54,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testTitleTooShort() {
 
-        Entry entry = new Entry(1L, "A".repeat(2), ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Test content", "Test questions", ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L, "A".repeat(2), ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Test content", "Test questions", ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Title must be more than 3 characters")));
@@ -64,7 +64,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testMissingModule() {
 
-        Entry entry = new Entry(1L, "Valid title", null, WeekEnum.WEEK_1, "Test content", "Test questions", ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L, "Valid title", null, WeekEnum.WEEK_1, "Test content", "Test questions", ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Module selection is required")));
@@ -74,7 +74,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testMissingWeek() {
 
-        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, null, "Test content", "Test questions", ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, null, "Test content", "Test questions", ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Week selection is required")));
@@ -84,7 +84,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testMissingContent() {
 
-        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "", "Test questions", ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "", "Test questions", ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Content cannot be empty")));
@@ -94,7 +94,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testContentTooLong() {
 
-        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "A".repeat(2001), "Test questions", ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "A".repeat(2001), "Test questions", ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Content cannot exceed 2000 characters")));
@@ -104,7 +104,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testContentTooShort() {
 
-        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "A".repeat(2), "Test questions", ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "A".repeat(2), "Test questions", ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Content must be more than 3 characters")));
@@ -113,7 +113,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testMissingQuestions() {
 
-        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "Valid content", "", ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "Valid content", "", ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream()
@@ -123,7 +123,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testQuestionsTooLong() {
 
-        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "Valid content", "A".repeat(101), ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "Valid content", "A".repeat(101), ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream()
@@ -133,7 +133,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testQuestionsTooShort() {
 
-        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "Valid content", "A".repeat(2), ConfidenceEnum.HIGH);
+        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "Valid content", "A".repeat(2), ConfidenceEnum.HIGH, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream()
@@ -145,7 +145,7 @@ public class EntryValidationMessagesTests {
     @Test
     void testMissingConfidence() {
 
-        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "Valid content", "Valid question", null);
+        Entry entry = new Entry(1L, "Valid title", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_1, "Valid content", "Valid question", null, 102L);
 
         Set<ConstraintViolation<Entry>> violations = validator.validate(entry);
         assertTrue(violations.stream().anyMatch(v -> v.getMessage().equals("Please select your confidence level for this entry")));

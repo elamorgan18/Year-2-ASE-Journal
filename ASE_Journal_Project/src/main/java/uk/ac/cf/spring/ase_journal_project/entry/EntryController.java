@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import uk.ac.cf.spring.ase_journal_project.users.UserService;
 
 import java.util.List;
 
@@ -16,13 +17,14 @@ public class EntryController {
 
     private final EntryService entryService;
 
+
     public EntryController(EntryService entryService) {
         this.entryService = entryService;
     }
 
     @GetMapping("/create-entry")
     public String showCreateEntryForm(Model model) {
-        Entry entry = new Entry(1L,"", null, null, "", "", null);
+        Entry entry = new Entry(1L,"", null, null, "", "", null, null);
 
         model.addAttribute("entry", entry);
         model.addAttribute("modules", ModuleEnum.values());
@@ -47,7 +49,7 @@ public class EntryController {
 
     @GetMapping("/view-entries")
     public String viewEntries(Model model) {
-        List<Entry> entries = entryService.getAllEntries();
+        List<Entry> entries = entryService.getEntriesForCurrentUser();
         model.addAttribute("entries", entries);
         return "entry/view-entries";
     }

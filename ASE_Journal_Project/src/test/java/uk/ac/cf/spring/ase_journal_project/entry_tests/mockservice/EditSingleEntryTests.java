@@ -41,11 +41,11 @@ public class EditSingleEntryTests {
 
         // original entry with week 4
         Entry originalEntry = new Entry(entryId, "Week Change Test", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_4,
-                "Original content", "Original questions", ConfidenceEnum.MEDIUM);
+                "Original content", "Original questions", ConfidenceEnum.MEDIUM, 102L);
 
         // updated entry with week 8
         Entry updatedEntry = new Entry(entryId, "Week Change Test", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_8,
-                "Original content", "Original questions", ConfidenceEnum.MEDIUM);
+                "Original content", "Original questions", ConfidenceEnum.MEDIUM, 102L);
 
         // simulate update
         Mockito.doNothing().when(entryServiceImpl).updateEntry(entryId, updatedEntry);
