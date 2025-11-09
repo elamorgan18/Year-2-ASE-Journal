@@ -6,6 +6,12 @@ import uk.ac.cf.spring.ase_journal_project.users.UserService;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+
 @Service
 public class EntryServiceImpl implements EntryService {
 
@@ -61,5 +67,38 @@ public class EntryServiceImpl implements EntryService {
         Long currentUserId = userService.getCurrentUserId();
         return entryRepository.findAllByModuleAndUserId(module, currentUserId);
     }
+
+    public int getCurrentStreakForUser(Long userId) {
+        // Get all entries for the user, sorted by date descending
+        List<Entry> entries = entryRepository.findAllByUserId(userId).stream()
+                .sorted(Comparator.comparing(Entry::getDateCreated).reversed())
+                .collect(Collectors.toList());
+
+        if (entries.isEmpty()) {
+            return 0;
+        }
+
+        int streak = 0;
+        LocalDate today = LocalDate.now();
+        LocalDate expectedDate = today;
+
+        for (Entry entry : entries) {
+            LocalDate entryDate = entry.getDateCreated().toLocalDate();
+
+            // If entry is for the expected date → streak continues
+            if (entryDate.equals(expectedDate)) {
+                streak++;
+                expectedDate = expectedDate.minusDays(1); // look for previous day next
+            }
+            // If entry is before the expected date → streak ends
+            else if (entryDate.isBefore(expectedDate)) {
+                break;
+            }
+            // If entry is after expected date (future or same day multiple entries), skip
+        }
+
+        return streak;
+    }
+
 
 }

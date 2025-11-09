@@ -56,7 +56,7 @@ public class EntryRepositoryImpl implements EntryRepository {
                 entry.getWeek().name(),
                 entry.getContent(),
                 entry.getQuestions(),
-                LocalDateTime.now(),
+                entry.getDateCreated(),
                 entry.getConfidence().name(),
                 entry.getUserId());
     }
