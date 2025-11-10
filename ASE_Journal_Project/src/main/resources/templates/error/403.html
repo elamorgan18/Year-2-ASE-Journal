@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied | ASE Journal</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="login-wrapper">
+    <div class="card">
+        <div class="card-body text-center">
+            <h1 class="card-title">Access Denied</h1>
+            <p class="mb-4">
+                You don’t have permission to access this page.<br>
+                Please check your account privileges or return to your dashboard.
+            </p>
+
+            <!-- If user has ROLE_USER -->
+            <a sec:authorize="hasRole('ROLE_USER')" th:href="@{/journal}" class="btn-primary">Return to Journal</a>
+
+            <!-- If user has ROLE_ADMIN -->
+            <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/admin/home}" class="btn-primary">Return to Admin Home</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

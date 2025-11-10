@@ -4,23 +4,30 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;
 
 import java.io.IOException;
 
-public class CustomAuthenticationSuccessHandler extends SavedRequestAwareAuthenticationSuccessHandler {
+public class CustomAuthenticationSuccessHandler implements AuthenticationSuccessHandler {
 
-    // This class can be used to handle successful authentication events.
-    // For example, you could log the event or redirect the user to a specific page.
-
-    // Implement the method from AuthenticationSuccessHandler if needed.
-    public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
-        // Handle successful authentication
+    @Override
+    public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication)
+            throws IOException, ServletException {
 
         System.out.println("Authentication Success Handler invoked: " + authentication.getName());
-        super.onAuthenticationSuccess(request, response, authentication);
 
+        // Check roles and redirect accordingly
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .anyMatch(role -> role.equals("ROLE_ADMIN"));
 
+        if (isAdmin) {
+            response.sendRedirect("/admin/home");
+        } else {
+            response.sendRedirect("/journal");
+        }
     }
 }
+
+

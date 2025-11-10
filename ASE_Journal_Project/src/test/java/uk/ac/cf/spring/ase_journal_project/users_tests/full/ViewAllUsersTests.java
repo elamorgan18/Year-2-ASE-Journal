@@ -88,8 +88,9 @@ public class ViewAllUsersTests {
     public void shouldNotAllowNormalUserToAccessListUsers() throws Exception {
         // When: A normal user tries to visit /list-users
         mvc.perform(get("/list-users").with(user("bob").roles("USER")))
-                // Then: Access should be forbidden
-                .andExpect(status().isForbidden());
+                // Then 403
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/access-denied"));
     }
 
     @Test

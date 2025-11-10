@@ -51,49 +51,38 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
                         .requestMatchers("/list-users", "/disable-user", "/enable-user", "/admin/**")
                         .hasAuthority("ROLE_ADMIN")
-                        .requestMatchers("/create-entry", "/view-entries", "/entries/module/{moduleName}", "single-entry/{id}", "/single-entry/edit/{id}", "/edit-entry/{id}", "/delete-entry/{id}" )
+                        .requestMatchers("/create-entry", "/view-entries", "/entries/module/{moduleName}",
+                                "/single-entry/{id}", "/single-entry/edit/{id}",
+                                "/edit-entry/{id}", "/delete-entry/{id}")
                         .hasAuthority("ROLE_USER")
                         .anyRequest().authenticated()
                 )
-
                 .formLogin(form -> form
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
-                        .successHandler((request, response, authentication) -> {
-                            var authorities = authentication.getAuthorities();
-                            boolean isAdmin = authorities.stream()
-                                    .anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN"));
-
-                            if (isAdmin) {
-                                response.sendRedirect("/admin/home");
-                            } else {
-                                response.sendRedirect("/journal");
-                            }
-                        })
-                        .failureHandler((request, response, exception) -> {
-                            if (exception instanceof org.springframework.security.authentication.DisabledException) {
-                                response.sendRedirect("/login?disabled");
-                            } else {
-                                response.sendRedirect("/login?error");
-                            }
-                        })
+                        .successHandler(authenticationSuccessHandler()) // custom success handler
+                        .failureHandler(authenticationFailureHandler()) // custom failure handler
                         .permitAll()
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
+                        .addLogoutHandler(logoutHandler()) // logout handler
                         .logoutSuccessUrl("/login?logout")
                         .permitAll()
+                )
+                .exceptionHandling(ex -> ex
+                        .accessDeniedHandler(accessDeniedHandler()) // 403 handler
                 )
                 .csrf(AbstractHttpConfigurer::disable);
 
         return http.build();
     }
+
 
 
     private LogoutHandler logoutHandler() {

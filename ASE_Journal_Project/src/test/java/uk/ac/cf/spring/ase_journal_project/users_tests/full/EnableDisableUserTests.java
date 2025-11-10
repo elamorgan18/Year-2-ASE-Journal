@@ -99,7 +99,8 @@ public class EnableDisableUserTests {
         mvc.perform(post("/disable-user")
                         .param("id", aliceId.toString())
                         .with(user("bob").roles("USER")))
-                // Then access is forbidden
-                .andExpect(status().isForbidden());
+                // expect 403
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/access-denied"));
     }
 }

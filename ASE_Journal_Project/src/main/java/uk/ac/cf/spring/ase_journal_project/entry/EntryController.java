@@ -60,24 +60,6 @@ public class EntryController {
     }
 
 
-//    @GetMapping("/single-entry/{id}")
-//    public String viewEntryById(@PathVariable Long id, HttpServletRequest request, Model model) {
-//        Entry entry = entryService.getEntryById(id);
-//        model.addAttribute("entry", entry);
-//
-//        // check where the user came from (back link to work)
-//        String referer = request.getHeader("Referer");
-//
-//        String backLink = "/view-entries";
-//
-//        if (referer != null && referer.contains("/journal")) {
-//            backLink = referer;
-//        }
-//
-//        model.addAttribute("backLink", backLink);
-//        return "entry/view-single-entry";
-//    }
-
     @GetMapping("/single-entry/{id}")
     public String viewEntryById(@PathVariable Long id, HttpServletRequest request, Model model) {
         Entry entry = entryService.getEntryById(id);
@@ -101,28 +83,6 @@ public class EntryController {
         return "entry/view-single-entry";
     }
 
-
-
-//    @GetMapping("/single-entry/edit/{id}")
-//    public String showEditEntryForm(@PathVariable Long id, HttpServletRequest request, Model model) {
-//        Entry entry = entryService.getEntryById(id);
-//        model.addAttribute("entry", entry);
-//        model.addAttribute("modules", ModuleEnum.values());
-//        model.addAttribute("weeks", WeekEnum.values());
-//        model.addAttribute("confidences", ConfidenceEnum.values());
-//
-//        // Determine where the user came from (for Cancel button)
-//        String referer = request.getHeader("Referer");
-//        String backLink = "/view-entries"; // default
-//
-//        if (referer != null && referer.contains("/journal")) {
-//            backLink = referer;
-//        }
-//
-//        model.addAttribute("backLink", backLink);
-//
-//        return "entry/edit-single-entry";
-//    }
 
     @GetMapping("/single-entry/edit/{id}")
     public String showEditEntryForm(@PathVariable Long id, HttpServletRequest request, Model model) {
@@ -167,12 +127,6 @@ public class EntryController {
         return "redirect:/single-entry/" + id;
     }
 
-
-//    @PostMapping("/delete-entry/{id}")
-//    public String deleteEntry(@PathVariable Long id) {
-//        entryService.deleteEntry(id);
-//        return "redirect:/view-entries";
-//    }
 
     @PostMapping("/delete-entry/{id}")
     public String deleteEntry(@PathVariable Long id, HttpServletRequest request) {
