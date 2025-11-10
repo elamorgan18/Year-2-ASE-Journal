@@ -96,22 +96,22 @@ public class SecurityConfig {
     }
 
 
-//    private LogoutHandler logoutHandler() {
-//        return new CustomLogoutHandler();
-//    }
-//
-//    private AccessDeniedHandler accessDeniedHandler() {
-//        return new CustomAccessDeniedHandler();
-//    }
-//
-//
-//    private AuthenticationSuccessHandler authenticationSuccessHandler() {
-//        return new CustomAuthenticationSuccessHandler();
-//    }
-//
-//    private AuthenticationFailureHandler authenticationFailureHandler() {
-//        return new CustomAuthenticationFailureHandler();
-//    }
+    private LogoutHandler logoutHandler() {
+        return new CustomLogoutHandler();
+    }
+
+    private AccessDeniedHandler accessDeniedHandler() {
+        return new CustomAccessDeniedHandler();
+    }
+
+
+    private AuthenticationSuccessHandler authenticationSuccessHandler() {
+        return new CustomAuthenticationSuccessHandler();
+    }
+
+    private AuthenticationFailureHandler authenticationFailureHandler() {
+        return new CustomAuthenticationFailureHandler();
+    }
 
 
     @Bean

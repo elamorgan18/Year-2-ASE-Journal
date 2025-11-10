@@ -1,14 +1,11 @@
 package uk.ac.cf.spring.ase_journal_project.entry;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import uk.ac.cf.spring.ase_journal_project.users.UserService;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -62,22 +59,47 @@ public class EntryController {
         return "entry/view-entries";
     }
 
-    @GetMapping("single-entry/{id}")
-    public String viewEntryById(@PathVariable Long id, Model model) {
+
+    @GetMapping("/single-entry/{id}")
+    public String viewEntryById(@PathVariable Long id, HttpServletRequest request, Model model) {
         Entry entry = entryService.getEntryById(id);
         model.addAttribute("entry", entry);
+
+        // check where the user came from (back link to work)
+        String referer = request.getHeader("Referer");
+
+        String backLink = "/view-entries";
+
+        if (referer != null && referer.contains("/journal")) {
+            backLink = referer;
+        }
+
+        model.addAttribute("backLink", backLink);
         return "entry/view-single-entry";
     }
 
+
     @GetMapping("/single-entry/edit/{id}")
-    public String showEditEntryForm(@PathVariable Long id, Model model) {
+    public String showEditEntryForm(@PathVariable Long id, HttpServletRequest request, Model model) {
         Entry entry = entryService.getEntryById(id);
         model.addAttribute("entry", entry);
         model.addAttribute("modules", ModuleEnum.values());
         model.addAttribute("weeks", WeekEnum.values());
         model.addAttribute("confidences", ConfidenceEnum.values());
+
+        // Determine where the user came from (for Cancel button)
+        String referer = request.getHeader("Referer");
+        String backLink = "/view-entries"; // default
+
+        if (referer != null && referer.contains("/journal")) {
+            backLink = referer;
+        }
+
+        model.addAttribute("backLink", backLink);
+
         return "entry/edit-single-entry";
     }
+
 
     @PostMapping("/edit-entry/{id}")
     public String updateEntry(
@@ -96,6 +118,7 @@ public class EntryController {
         entryService.updateEntry(id, updatedEntry);
         return "redirect:/single-entry/" + id;
     }
+
 
     @PostMapping("/delete-entry/{id}")
     public String deleteEntry(@PathVariable Long id) {

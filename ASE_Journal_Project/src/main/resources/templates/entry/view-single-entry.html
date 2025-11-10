@@ -41,7 +41,8 @@
         <p th:text="${entry.questions}">Questions go here...</p>
     </div>
 
-    <a href="/view-entries" class="btn btn-secondary">← Back to Entries</a>
+<!--    <a href="/view-entries" class="btn btn-secondary">← Back to Entries</a>-->
+    <a th:href="${backLink}" class="btn btn-secondary">← Back to Entries</a>
 </div>
 
 <div th:replace="~{fragments/footer :: footer}"></div>
