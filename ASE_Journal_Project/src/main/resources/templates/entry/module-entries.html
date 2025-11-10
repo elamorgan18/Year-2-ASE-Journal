@@ -1,6 +1,9 @@
 <div th:fragment="moduleEntriesFragment">
   <div class="container my-5 entries-container">
-    <h1 class="text-center mb-4 entries-heading">Entries for this Module</h1>
+
+    <h1 class="text-center mb-4 entries-heading"
+        th:text="'Entries for ' + ${moduleDescription}">Entries for this Module</h1>
+
 
     <div th:if="${entries.isEmpty()}">
       <p class="text-center text-muted fs-5">No entries found for this module.</p>

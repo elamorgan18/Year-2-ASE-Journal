@@ -71,7 +71,7 @@ public class JournalControllerTests {
 
         String content = result.getResponse().getContentAsString();
 
-        assertTrue(content.contains("Entries for this Module"));
+        assertTrue(content.contains("Entries for Commercial Applications with Java"));
         assertTrue(content.contains("Java Reflection Entry"));
     }
 
