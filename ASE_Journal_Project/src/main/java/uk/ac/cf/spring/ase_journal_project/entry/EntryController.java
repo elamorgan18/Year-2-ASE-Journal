@@ -60,24 +60,69 @@ public class EntryController {
     }
 
 
+//    @GetMapping("/single-entry/{id}")
+//    public String viewEntryById(@PathVariable Long id, HttpServletRequest request, Model model) {
+//        Entry entry = entryService.getEntryById(id);
+//        model.addAttribute("entry", entry);
+//
+//        // check where the user came from (back link to work)
+//        String referer = request.getHeader("Referer");
+//
+//        String backLink = "/view-entries";
+//
+//        if (referer != null && referer.contains("/journal")) {
+//            backLink = referer;
+//        }
+//
+//        model.addAttribute("backLink", backLink);
+//        return "entry/view-single-entry";
+//    }
+
     @GetMapping("/single-entry/{id}")
     public String viewEntryById(@PathVariable Long id, HttpServletRequest request, Model model) {
         Entry entry = entryService.getEntryById(id);
         model.addAttribute("entry", entry);
 
-        // check where the user came from (back link to work)
+        // Get the Referer to determine where the user came from
         String referer = request.getHeader("Referer");
+        String backLink = "/view-entries"; // default
 
-        String backLink = "/view-entries";
-
+        // If the user came from /journal, remember that in the session
         if (referer != null && referer.contains("/journal")) {
-            backLink = referer;
+            request.getSession().setAttribute("lastPage", "/journal");
+            backLink = "/journal";
+        }
+        // If session remembers last page, use it
+        else if (request.getSession().getAttribute("lastPage") != null) {
+            backLink = (String) request.getSession().getAttribute("lastPage");
         }
 
         model.addAttribute("backLink", backLink);
         return "entry/view-single-entry";
     }
 
+
+
+//    @GetMapping("/single-entry/edit/{id}")
+//    public String showEditEntryForm(@PathVariable Long id, HttpServletRequest request, Model model) {
+//        Entry entry = entryService.getEntryById(id);
+//        model.addAttribute("entry", entry);
+//        model.addAttribute("modules", ModuleEnum.values());
+//        model.addAttribute("weeks", WeekEnum.values());
+//        model.addAttribute("confidences", ConfidenceEnum.values());
+//
+//        // Determine where the user came from (for Cancel button)
+//        String referer = request.getHeader("Referer");
+//        String backLink = "/view-entries"; // default
+//
+//        if (referer != null && referer.contains("/journal")) {
+//            backLink = referer;
+//        }
+//
+//        model.addAttribute("backLink", backLink);
+//
+//        return "entry/edit-single-entry";
+//    }
 
     @GetMapping("/single-entry/edit/{id}")
     public String showEditEntryForm(@PathVariable Long id, HttpServletRequest request, Model model) {
@@ -87,18 +132,21 @@ public class EntryController {
         model.addAttribute("weeks", WeekEnum.values());
         model.addAttribute("confidences", ConfidenceEnum.values());
 
-        // Determine where the user came from (for Cancel button)
         String referer = request.getHeader("Referer");
         String backLink = "/view-entries"; // default
 
         if (referer != null && referer.contains("/journal")) {
-            backLink = referer;
+            request.getSession().setAttribute("lastPage", "/journal");
+            backLink = "/journal";
+        }
+        else if (request.getSession().getAttribute("lastPage") != null) {
+            backLink = (String) request.getSession().getAttribute("lastPage");
         }
 
         model.addAttribute("backLink", backLink);
-
         return "entry/edit-single-entry";
     }
+
 
 
     @PostMapping("/edit-entry/{id}")
@@ -120,9 +168,26 @@ public class EntryController {
     }
 
 
+//    @PostMapping("/delete-entry/{id}")
+//    public String deleteEntry(@PathVariable Long id) {
+//        entryService.deleteEntry(id);
+//        return "redirect:/view-entries";
+//    }
+
     @PostMapping("/delete-entry/{id}")
-    public String deleteEntry(@PathVariable Long id) {
+    public String deleteEntry(@PathVariable Long id, HttpServletRequest request) {
         entryService.deleteEntry(id);
-        return "redirect:/view-entries";
+
+        // Default redirect
+        String redirectUrl = "/view-entries";
+
+        // If the user originally came from /journal, go back there
+        Object lastPage = request.getSession().getAttribute("lastPage");
+        if (lastPage != null && lastPage.equals("/journal")) {
+            redirectUrl = "/journal";
+        }
+
+        return "redirect:" + redirectUrl;
     }
+
 }
