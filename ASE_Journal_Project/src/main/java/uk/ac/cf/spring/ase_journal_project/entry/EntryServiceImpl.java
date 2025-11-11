@@ -1,6 +1,8 @@
 package uk.ac.cf.spring.ase_journal_project.entry;
 
 import org.springframework.stereotype.Service;
+import uk.ac.cf.spring.ase_journal_project.entry.history.EntryHistoryRepository;
+import uk.ac.cf.spring.ase_journal_project.entry.history.EntryHistoryRepositoryImpl;
 import uk.ac.cf.spring.ase_journal_project.users.UserService;
 
 import java.time.LocalDateTime;
@@ -17,11 +19,13 @@ public class EntryServiceImpl implements EntryService {
 
     private final EntryRepository entryRepository;
     private final UserService userService;
+    private final EntryHistoryRepositoryImpl entryHistoryRepositoryImpl;
 
 
-    public EntryServiceImpl(EntryRepository entryRepository, UserService userService) {
+    public EntryServiceImpl(EntryRepository entryRepository, UserService userService, EntryHistoryRepositoryImpl entryHistoryRepositoryImpl) {
         this.entryRepository = entryRepository;
         this.userService = userService;
+        this.entryHistoryRepositoryImpl = entryHistoryRepositoryImpl;
 
     }
 
@@ -54,6 +58,12 @@ public class EntryServiceImpl implements EntryService {
 
     // update entry but keep existing id
     public void updateEntry(Long id, Entry updatedEntry) {
+
+        // get current entry from entry repository .findById
+        // call the entry history repository passing in the current entry from previous line
+        Entry currentEntry = entryRepository.findById(id);
+        entryHistoryRepositoryImpl.saveEntryHistory(currentEntry);
+
         entryRepository.update(id, updatedEntry);
     }
 

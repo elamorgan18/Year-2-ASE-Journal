@@ -1,5 +1,7 @@
 USE journal;
 
+DROP TRIGGER IF EXISTS before_entry_update;
+DROP TABLE IF EXISTS entry_history;
 drop table if exists entry;
 DROP VIEW IF EXISTS user_authorities;
 DROP TABLE IF EXISTS users_roles;
@@ -59,3 +61,47 @@ CREATE TABLE entry (
                        user_id BIGINT NOT NULL,
                        CONSTRAINT fk_entries_user FOREIGN KEY (user_id) REFERENCES users(id)
 );
+
+
+CREATE TABLE entry_history (
+                               history_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                               entry_id BIGINT NOT NULL,
+                               title VARCHAR(255) NOT NULL,
+                               module VARCHAR(50),
+                               week VARCHAR(50),
+                               content TEXT,
+                               questions TEXT,
+                               date_created DATETIME,
+                               confidence VARCHAR(50),
+                               user_id BIGINT NOT NULL,
+                               archived_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                               CONSTRAINT fk_entry_history_user FOREIGN KEY (user_id) REFERENCES users(id),
+                               CONSTRAINT fk_entry_history_entry FOREIGN KEY (entry_id) REFERENCES entry(id)
+);
+
+-- CREATE TRIGGER before_entry_update
+--     BEFORE UPDATE ON entry
+--     FOR EACH ROW
+--     INSERT INTO entry_history (
+--         entry_id,
+--         title,
+--         module,
+--         week,
+--         content,
+--         questions,
+--         date_created,
+--         confidence,
+--         user_id
+--     )
+--     VALUES (
+--                OLD.id,
+--                OLD.title,
+--                OLD.module,
+--                OLD.week,
+--                OLD.content,
+--                OLD.questions,
+--                OLD.date_created,
+--                OLD.confidence,
+--                OLD.user_id
+--            );
+

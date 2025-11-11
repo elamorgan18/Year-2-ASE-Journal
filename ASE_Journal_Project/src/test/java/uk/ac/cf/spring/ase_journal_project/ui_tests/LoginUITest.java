@@ -1,0 +1,94 @@
+package uk.ac.cf.spring.ase_journal_project.ui_tests;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+import java.util.Objects;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.boot.test.web.server.LocalServerPort;
+
+//@SpringBootTest(webEnvironment = WebEnvironment.DEFINED_PORT)
+@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+public class LoginUITest {
+
+    @LocalServerPort
+    private int port;
+
+    private static WebDriver driver;
+
+    @BeforeAll
+    static void setupClass() {
+        WebDriverManager.chromedriver().setup();
+        driver = new ChromeDriver();
+    }
+
+    @AfterAll
+    static void teardown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+
+    @Test
+    void testLoginPageIsDisplayedWhenAProtectedPageIsRequested()
+            throws InterruptedException {
+        // Try to access a protected page
+        //driver.get("http://localhost:8080/journal"); // You can use this line if you have @SpringBootTest(webEnvironment = WebEnvironment.DEFINED_PORT) above.
+        driver.get("http://localhost:" + port + "/journal");
+
+        Thread.sleep(
+                2000); // This stops processing for 2000 milliseconds (2 seconds).
+
+        // Check that we get redirected to the login page
+        assertTrue(Objects.requireNonNull(driver.getCurrentUrl()).contains("/login"));
+
+        Thread.sleep(2000);
+    }
+
+    @Test
+    void testLoginAsAdminSuccess()
+            throws InterruptedException { // Remove the throws InterruptedException if you remove Thread.sleep
+        driver.get("http://localhost:" + port + "/login");
+
+        // locate fields by id and send in some data
+        driver.findElement(By.id("username")).sendKeys("admin_user");
+        driver.findElement(By.id("password")).sendKeys("admin");
+
+        Thread.sleep(2000);
+
+        driver.findElement(By.id("loginButton")).click();
+
+        // Check that we are redirected to the admin user's home page
+        assertTrue(Objects.requireNonNull(driver.getCurrentUrl()).contains("/admin/home"));
+
+        Thread.sleep(2000);
+    }
+
+    @Test
+    void testLoginAsAdminWrongPassword()
+            throws InterruptedException { // Remove the throws InterruptedException if you remove Thread.sleep{
+        driver.get("http://localhost:" + port + "/login");
+
+        driver.findElement(By.id("username")).sendKeys("admin_user");
+        driver.findElement(By.id("password")).sendKeys("something");
+        driver.findElement(By.id("loginButton")).click();
+
+        // Check for the error message on the page
+        WebElement error = driver.findElement(By.id("login-invalid-error"));
+        String errorText = error.getText();
+        assertTrue(error.isDisplayed());
+        assertEquals("Invalid username or password. Please try again.", errorText);
+
+        Thread.sleep(2000);
+
+    }
+}

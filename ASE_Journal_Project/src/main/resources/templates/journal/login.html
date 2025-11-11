@@ -13,7 +13,7 @@
             <h3 class="card-title mb-4">Journal Login </h3>
 
             <!-- Display Login Error Message -->
-            <div th:if="${param.error}" class="alert alert-danger text-danger p-2 mb-3" role="alert">
+            <div th:if="${param.error}" id="login-invalid-error" class="alert alert-danger text-danger p-2 mb-3" role="alert">
                 Invalid username or password. Please try again.
             </div>
 
@@ -44,7 +44,7 @@
 
                 <!-- Submit Button -->
                 <div class="d-flex justify-content-center mt-4">
-                    <button type="submit" class="btn btn-primary px-5">Sign In</button>
+                    <button type="submit" id="loginButton" class="btn btn-primary px-5">Sign In</button>
                 </div>
 
             </form>
