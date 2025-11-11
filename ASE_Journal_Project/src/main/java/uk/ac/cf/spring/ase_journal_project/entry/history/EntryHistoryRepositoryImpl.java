@@ -7,7 +7,9 @@ import uk.ac.cf.spring.ase_journal_project.entry.Entry;
 import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Repository
 public class EntryHistoryRepositoryImpl implements EntryHistoryRepository {
@@ -84,6 +86,7 @@ public class EntryHistoryRepositoryImpl implements EntryHistoryRepository {
 
         return results.isEmpty() ? null : results.get(0);
     }
+
 
 
 

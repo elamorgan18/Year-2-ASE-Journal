@@ -10,6 +10,7 @@ import java.util.List;
 
 import java.time.LocalDate;
 import java.util.Comparator;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -70,6 +71,7 @@ public class EntryServiceImpl implements EntryService {
     public List<Entry> getEntryHistory(Long entryId) {
         return entryHistoryRepository.findByEntryId(entryId);
     }
+
 
     @Override
     public Entry getArchivedEntryByHistoryId(Long historyId) {

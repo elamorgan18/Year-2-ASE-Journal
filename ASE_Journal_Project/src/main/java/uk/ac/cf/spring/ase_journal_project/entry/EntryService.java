@@ -2,6 +2,7 @@ package uk.ac.cf.spring.ase_journal_project.entry;
 
 
 import java.util.List;
+import java.util.Map;
 
 public interface EntryService {
 

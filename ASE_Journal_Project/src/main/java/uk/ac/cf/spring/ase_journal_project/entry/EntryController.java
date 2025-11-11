@@ -8,6 +8,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class EntryController {
@@ -93,6 +94,7 @@ public class EntryController {
         return "entry/view-single-entry";
     }
 
+
     @GetMapping("/entry-history/view/{historyId}")
     public String viewArchivedEntry(@PathVariable Long historyId, Model model, HttpServletRequest request) {
         Entry archivedEntry = entryService.getArchivedEntryByHistoryId(historyId);
@@ -103,12 +105,9 @@ public class EntryController {
         model.addAttribute("entry", archivedEntry);
         model.addAttribute("isHistory", true);
 
-        String lastPage = (String) request.getSession().getAttribute("lastPage");
-        String backLink = lastPage != null ? lastPage : "/view-entries";
-        model.addAttribute("backLink", backLink);
+        model.addAttribute("backLink", "/single-entry/" + archivedEntry.getId());
         return "entry/view-single-entry";
     }
-
 
     @GetMapping("/single-entry/edit/{id}")
     public String showEditEntryForm(@PathVariable Long id, HttpServletRequest request, Model model) {
@@ -132,7 +131,6 @@ public class EntryController {
         model.addAttribute("backLink", backLink);
         return "entry/edit-single-entry";
     }
-
 
 
     @PostMapping("/edit-entry/{id}")

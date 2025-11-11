@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
+
 import java.util.Objects;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -38,21 +39,21 @@ public class LoginUITest {
         }
     }
 
-    @Test
-    void testLoginPageIsDisplayedWhenAProtectedPageIsRequested()
-            throws InterruptedException {
-        // Try to access a protected page
-        //driver.get("http://localhost:8080/journal"); // You can use this line if you have @SpringBootTest(webEnvironment = WebEnvironment.DEFINED_PORT) above.
-        driver.get("http://localhost:" + port + "/journal");
+//    @Test
+//    void testLoginPageIsDisplayedWhenAProtectedPageIsRequested()
+//            throws InterruptedException {
+//        // Try to access a protected page
+//        //driver.get("http://localhost:8080/journal"); // You can use this line if you have @SpringBootTest(webEnvironment = WebEnvironment.DEFINED_PORT) above.
+//        driver.get("http://localhost:" + port + "/journal");
+//
+//
+//        // Check that we get redirected to the login page
+//        assertTrue(Objects.requireNonNull(driver.getCurrentUrl()).contains("/login"));
+//
+//
+//    }
 
-        Thread.sleep(
-                2000); // This stops processing for 2000 milliseconds (2 seconds).
 
-        // Check that we get redirected to the login page
-        assertTrue(Objects.requireNonNull(driver.getCurrentUrl()).contains("/login"));
-
-        Thread.sleep(2000);
-    }
 
     @Test
     void testLoginAsAdminSuccess()

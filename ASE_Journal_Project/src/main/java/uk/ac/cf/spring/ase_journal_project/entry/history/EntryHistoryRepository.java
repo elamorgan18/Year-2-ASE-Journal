@@ -3,6 +3,7 @@ package uk.ac.cf.spring.ase_journal_project.entry.history;
 import uk.ac.cf.spring.ase_journal_project.entry.Entry;
 
 import java.util.List;
+import java.util.Map;
 
 
 public interface EntryHistoryRepository {
@@ -12,4 +13,5 @@ public interface EntryHistoryRepository {
     List<Entry> findByEntryId(Long entryId);
 
     Entry findHistoryByHistoryId(Long historyId);
+
 }
