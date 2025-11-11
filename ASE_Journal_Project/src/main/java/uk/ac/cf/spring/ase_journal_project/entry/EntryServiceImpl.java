@@ -75,7 +75,7 @@ public class EntryServiceImpl implements EntryService {
 
     @Override
     public Entry getArchivedEntryByHistoryId(Long historyId) {
-        return entryHistoryRepository.findHistoryByHistoryId(historyId);
+        return entryHistoryRepository.findHistoryByEntryId(historyId);
     }
     // delete an entry from the database
     public void deleteEntry(Long id) {

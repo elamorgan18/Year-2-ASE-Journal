@@ -65,8 +65,8 @@ public class EntryHistoryRepositoryImpl implements EntryHistoryRepository {
         ), entryId);
     }
 
-    public Entry findHistoryByHistoryId(Long historyId) {
-        String sql = "SELECT * FROM entry_history WHERE history_id = ?";
+    public Entry findHistoryByEntryId(Long historyId) {
+        String sql = "SELECT * FROM entry_history WHERE entry_id = ?";
 
         List<Entry> results = jdbcTemplate.query(sql, (rs, rowNum) -> {
             Entry entry = new Entry(

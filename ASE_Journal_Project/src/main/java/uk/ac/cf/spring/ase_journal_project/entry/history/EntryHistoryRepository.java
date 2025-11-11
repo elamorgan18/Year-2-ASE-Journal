@@ -12,6 +12,6 @@ public interface EntryHistoryRepository {
 
     List<Entry> findByEntryId(Long entryId);
 
-    Entry findHistoryByHistoryId(Long historyId);
+    Entry findHistoryByEntryId(Long historyId);
 
 }
