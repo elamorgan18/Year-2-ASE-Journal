@@ -13,6 +13,8 @@ import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.Entry;
 import uk.ac.cf.spring.ase_journal_project.entry.EntryService;
 import uk.ac.cf.spring.ase_journal_project.entry.EntryRepositoryImpl;
+import uk.ac.cf.spring.ase_journal_project.entry.history.EntryHistoryRepository;
+import uk.ac.cf.spring.ase_journal_project.entry.history.EntryHistoryRepositoryImpl;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,6 +28,8 @@ public class EditSingleEntryTests {
 
     @MockitoBean
     private EntryRepositoryImpl entryRepositoryImpl;
+    @MockitoBean
+    private EntryHistoryRepositoryImpl entryHistoryRepositoryImpl;
 
     @Test
     public void testEditSingleEntryMockingRepository() {
@@ -40,6 +44,10 @@ public class EditSingleEntryTests {
         // updated entry - everything has changed
         Entry updatedEntry = new Entry(entryId, "This is the Updated version", ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_8,
                 "Updated content", "Updated questions", ConfidenceEnum.HIGH, 102L);
+
+        Mockito.doNothing().when(entryHistoryRepositoryImpl).saveEntryHistory(Mockito.any());
+
+        Mockito.when(entryRepositoryImpl.findById(entryId)).thenReturn(originalEntry);
 
         // update
         entryService.updateEntry(entryId, updatedEntry);
@@ -68,8 +76,9 @@ public class EditSingleEntryTests {
         assertNotEquals(originalEntry.getConfidenceDescription(), retrievedEntry.getConfidenceDescription());
 
         // verify repository interactions
+        Mockito.verify(entryRepositoryImpl, Mockito.times(2)).findById(entryId);
         Mockito.verify(entryRepositoryImpl).update(entryId, updatedEntry);
-        Mockito.verify(entryRepositoryImpl).findById(entryId);
+        Mockito.verify(entryHistoryRepositoryImpl).saveEntryHistory(originalEntry);
     }
 
 
@@ -79,8 +88,12 @@ public class EditSingleEntryTests {
         Entry updatedEntry = new Entry(invalidId, "Invalid Update", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_1,
                 "Content", "Questions", ConfidenceEnum.LOW, 102L);
 
+        Mockito.when(entryRepositoryImpl.findById(invalidId)).thenReturn(null);
+
         // simulate repository throwing exception or doing nothing
         Mockito.doThrow(new RuntimeException("Entry not found")).when(entryRepositoryImpl).update(invalidId, updatedEntry);
+
+        Mockito.doNothing().when(entryHistoryRepositoryImpl).saveEntryHistory(Mockito.any());
 
         assertThrows(RuntimeException.class, () -> entryService.updateEntry(invalidId, updatedEntry));
         Mockito.verify(entryRepositoryImpl).update(invalidId, updatedEntry);

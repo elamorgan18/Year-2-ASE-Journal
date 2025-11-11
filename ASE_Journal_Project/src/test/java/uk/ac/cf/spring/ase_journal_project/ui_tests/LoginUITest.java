@@ -74,6 +74,26 @@ public class LoginUITest {
     }
 
     @Test
+    void testLoginAsStandardUserSuccess() throws InterruptedException {
+        driver.get("http://localhost:" + port + "/login");
+
+        // Fill in valid standard user credentials
+        driver.findElement(By.id("username")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("user");
+
+        Thread.sleep(2000);
+
+        // Click the login button
+        driver.findElement(By.id("loginButton")).click();
+
+        // Check that we are redirected to the user's home page
+        assertTrue(Objects.requireNonNull(driver.getCurrentUrl()).contains("/journal"));
+
+
+        Thread.sleep(2000);
+    }
+
+    @Test
     void testLoginAsAdminWrongPassword()
             throws InterruptedException { // Remove the throws InterruptedException if you remove Thread.sleep{
         driver.get("http://localhost:" + port + "/login");
