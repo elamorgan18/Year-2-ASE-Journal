@@ -8,6 +8,11 @@
 <div th:replace="~{fragments/header :: header}"></div>
 
 <div class="container mt-5">
+
+    <div th:if="${isHistory}" class="alert alert-warning text-center" role="alert">
+        <strong>Viewing Archived Version:</strong> This is a past copy for viewing purposes only.
+    </div>
+
     <h2 class="mb-4" th:text="${entry.title}">Entry Title</h2>
 
     <table class="table table-bordered">
@@ -25,7 +30,9 @@
             <td th:text="${entry.confidenceDescription}">Confidence Level</td>
         </tr>
         <tr>
-            <th scope="row">Date Created</th>
+
+            <th scope="row" th:if="${isHistory}">Date Archived</th>
+            <th scope="row" th:unless="${isHistory}">Date Created</th>
             <td th:text="${#temporals.format(entry.dateCreated, 'dd MMMM yyyy HH:mm')}">Date</td>
         </tr>
         </tbody>
@@ -41,7 +48,37 @@
         <p th:text="${entry.questions}">Questions go here...</p>
     </div>
 
-<!--    <a href="/view-entries" class="btn btn-secondary">← Back to Entries</a>-->
+    <!-- Entry History Section -->
+    <div th:if="${hasHistory}">
+        <hr>
+        <h4>Entry History</h4>
+
+        <table class="table table-bordered mt-3">
+            <thead>
+            <tr>
+                <th>Date Archived</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="history : ${entryHistory}">
+                <td th:text="${#temporals.format(history.dateCreated, 'dd MMM yyyy HH:mm')}">Archived At</td>
+                <td>
+                    <a th:href="@{'/entry-history/view/' + ${history.id}}"
+                       class="btn btn-sm btn-primary">
+                        View Copy
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:unless="${hasHistory}">
+        <p class="text-muted">No archived versions available for this entry.</p>
+    </div>
+
+    <!-- Back button -->
     <a th:href="${backLink}" class="btn btn-secondary">← Back to Entries</a>
 </div>
 

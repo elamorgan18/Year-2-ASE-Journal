@@ -10,6 +10,8 @@ public interface EntryService {
     List<Entry> getEntriesForCurrentUser();
     Entry getEntryById(Long id);
     void updateEntry(Long id, Entry entry);
+    List<Entry> getEntryHistory(Long entryId);
+    Entry getArchivedEntryByHistoryId(Long historyId);
     void deleteEntry(Long id);
     List<Entry> getEntriesByModuleForUser(ModuleEnum module);
     int getCurrentStreakForUser(Long userId);

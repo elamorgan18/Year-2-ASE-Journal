@@ -70,6 +70,11 @@ public class EntryController {
         Entry entry = entryService.getEntryById(id);
         model.addAttribute("entry", entry);
 
+        // get entry history for this entry
+        List<Entry> entryHistory = entryService.getEntryHistory(id);
+        model.addAttribute("entryHistory", entryHistory);
+        model.addAttribute("hasHistory", !entryHistory.isEmpty());
+
         // Get the Referer to determine where the user came from
         String referer = request.getHeader("Referer");
         String backLink = "/view-entries"; // default
@@ -84,6 +89,22 @@ public class EntryController {
             backLink = (String) request.getSession().getAttribute("lastPage");
         }
 
+        model.addAttribute("backLink", backLink);
+        return "entry/view-single-entry";
+    }
+
+    @GetMapping("/entry-history/view/{historyId}")
+    public String viewArchivedEntry(@PathVariable Long historyId, Model model, HttpServletRequest request) {
+        Entry archivedEntry = entryService.getArchivedEntryByHistoryId(historyId);
+        if (archivedEntry == null) {
+            // handle missing history, e.g., redirect or show an error page
+            return "redirect:/view-entries";
+        }
+        model.addAttribute("entry", archivedEntry);
+        model.addAttribute("isHistory", true);
+
+        String lastPage = (String) request.getSession().getAttribute("lastPage");
+        String backLink = lastPage != null ? lastPage : "/view-entries";
         model.addAttribute("backLink", backLink);
         return "entry/view-single-entry";
     }

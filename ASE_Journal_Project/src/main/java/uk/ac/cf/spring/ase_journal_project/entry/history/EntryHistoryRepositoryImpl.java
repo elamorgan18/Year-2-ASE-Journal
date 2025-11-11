@@ -2,12 +2,15 @@ package uk.ac.cf.spring.ase_journal_project.entry.history;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import uk.ac.cf.spring.ase_journal_project.entry.ConfidenceEnum;
 import uk.ac.cf.spring.ase_journal_project.entry.Entry;
+import uk.ac.cf.spring.ase_journal_project.entry.ModuleEnum;
+import uk.ac.cf.spring.ase_journal_project.entry.WeekEnum;
 
 import java.util.List;
 
 @Repository
-public class EntryHistoryRepositoryImpl {
+public class EntryHistoryRepositoryImpl implements EntryHistoryRepository {
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -44,5 +47,51 @@ public class EntryHistoryRepositoryImpl {
                 entry.getUserId()
         );
     }
+
+    public List<Entry> findByEntryId(Long entryId) {
+        String sql = "SELECT * FROM entry_history WHERE entry_id = ? ORDER BY archived_at DESC";
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> new Entry(
+                rs.getLong("entry_id"),
+                rs.getString("title"),
+                ModuleEnum.valueOf(rs.getString("module")),
+                WeekEnum.valueOf(rs.getString("week")),
+                rs.getString("content"),
+                rs.getString("questions"),
+                ConfidenceEnum.valueOf(rs.getString("confidence")),
+                rs.getLong("user_id")
+        ), entryId);
+    }
+
+    public Entry findHistoryByHistoryId(Long historyId) {
+        String sql = "SELECT * FROM entry_history WHERE history_id = ?";
+
+        List<Entry> results = jdbcTemplate.query(sql, (rs, rowNum) -> {
+            Entry entry = new Entry(
+                    rs.getLong("entry_id"),
+                    rs.getString("title"),
+                    ModuleEnum.valueOf(rs.getString("module")),
+                    WeekEnum.valueOf(rs.getString("week")),
+                    rs.getString("content"),
+                    rs.getString("questions"),
+                    ConfidenceEnum.valueOf(rs.getString("confidence")),
+                    rs.getLong("user_id")
+            );
+
+            entry.setDateCreated(rs.getTimestamp("archived_at").toLocalDateTime());
+            return entry;
+        }, historyId);
+
+        return results.isEmpty() ? null : results.get(0);
+    }
+
+
+
+
+
+
+
+
+
 
 }

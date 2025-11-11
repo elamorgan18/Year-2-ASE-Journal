@@ -19,13 +19,13 @@ public class EntryServiceImpl implements EntryService {
 
     private final EntryRepository entryRepository;
     private final UserService userService;
-    private final EntryHistoryRepositoryImpl entryHistoryRepositoryImpl;
+    private final EntryHistoryRepository entryHistoryRepository;
 
 
-    public EntryServiceImpl(EntryRepository entryRepository, UserService userService, EntryHistoryRepositoryImpl entryHistoryRepositoryImpl) {
+    public EntryServiceImpl(EntryRepository entryRepository, UserService userService, EntryHistoryRepository entryHistoryRepository) {
         this.entryRepository = entryRepository;
         this.userService = userService;
-        this.entryHistoryRepositoryImpl = entryHistoryRepositoryImpl;
+        this.entryHistoryRepository = entryHistoryRepository;
 
     }
 
@@ -62,11 +62,19 @@ public class EntryServiceImpl implements EntryService {
         // get current entry from entry repository .findById
         // call the entry history repository passing in the current entry from previous line
         Entry currentEntry = entryRepository.findById(id);
-        entryHistoryRepositoryImpl.saveEntryHistory(currentEntry);
+        entryHistoryRepository.saveEntryHistory(currentEntry);
 
         entryRepository.update(id, updatedEntry);
     }
 
+    public List<Entry> getEntryHistory(Long entryId) {
+        return entryHistoryRepository.findByEntryId(entryId);
+    }
+
+    @Override
+    public Entry getArchivedEntryByHistoryId(Long historyId) {
+        return entryHistoryRepository.findHistoryByHistoryId(historyId);
+    }
     // delete an entry from the database
     public void deleteEntry(Long id) {
         entryRepository.delete(id);

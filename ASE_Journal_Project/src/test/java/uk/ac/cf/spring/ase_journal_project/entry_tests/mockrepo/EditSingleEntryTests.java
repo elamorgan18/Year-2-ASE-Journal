@@ -29,7 +29,7 @@ public class EditSingleEntryTests {
     @MockitoBean
     private EntryRepositoryImpl entryRepositoryImpl;
     @MockitoBean
-    private EntryHistoryRepositoryImpl entryHistoryRepositoryImpl;
+    private EntryHistoryRepository entryHistoryRepository;
 
     @Test
     public void testEditSingleEntryMockingRepository() {
@@ -45,7 +45,7 @@ public class EditSingleEntryTests {
         Entry updatedEntry = new Entry(entryId, "This is the Updated version", ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_8,
                 "Updated content", "Updated questions", ConfidenceEnum.HIGH, 102L);
 
-        Mockito.doNothing().when(entryHistoryRepositoryImpl).saveEntryHistory(Mockito.any());
+        Mockito.doNothing().when(entryHistoryRepository).saveEntryHistory(Mockito.any());
 
         Mockito.when(entryRepositoryImpl.findById(entryId)).thenReturn(originalEntry);
 
@@ -78,7 +78,7 @@ public class EditSingleEntryTests {
         // verify repository interactions
         Mockito.verify(entryRepositoryImpl, Mockito.times(2)).findById(entryId);
         Mockito.verify(entryRepositoryImpl).update(entryId, updatedEntry);
-        Mockito.verify(entryHistoryRepositoryImpl).saveEntryHistory(originalEntry);
+        Mockito.verify(entryHistoryRepository).saveEntryHistory(originalEntry);
     }
 
 
@@ -93,7 +93,7 @@ public class EditSingleEntryTests {
         // simulate repository throwing exception or doing nothing
         Mockito.doThrow(new RuntimeException("Entry not found")).when(entryRepositoryImpl).update(invalidId, updatedEntry);
 
-        Mockito.doNothing().when(entryHistoryRepositoryImpl).saveEntryHistory(Mockito.any());
+        Mockito.doNothing().when(entryHistoryRepository).saveEntryHistory(Mockito.any());
 
         assertThrows(RuntimeException.class, () -> entryService.updateEntry(invalidId, updatedEntry));
         Mockito.verify(entryRepositoryImpl).update(invalidId, updatedEntry);
