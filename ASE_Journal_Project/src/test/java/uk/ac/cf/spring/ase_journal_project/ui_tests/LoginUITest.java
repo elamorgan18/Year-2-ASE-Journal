@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
+import java.time.Duration;
 import java.util.Objects;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -13,11 +14,15 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.test.annotation.DirtiesContext;
 
 //@SpringBootTest(webEnvironment = WebEnvironment.DEFINED_PORT)
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 public class LoginUITest {
 
@@ -30,6 +35,7 @@ public class LoginUITest {
     static void setupClass() {
         WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
+
     }
 
     @AfterAll
@@ -39,19 +45,19 @@ public class LoginUITest {
         }
     }
 
-//    @Test
-//    void testLoginPageIsDisplayedWhenAProtectedPageIsRequested()
-//            throws InterruptedException {
-//        // Try to access a protected page
-//        //driver.get("http://localhost:8080/journal"); // You can use this line if you have @SpringBootTest(webEnvironment = WebEnvironment.DEFINED_PORT) above.
-//        driver.get("http://localhost:" + port + "/journal");
-//
-//
-//        // Check that we get redirected to the login page
-//        assertTrue(Objects.requireNonNull(driver.getCurrentUrl()).contains("/login"));
-//
-//
-//    }
+    @Test
+    void testLoginPageIsDisplayedWhenAProtectedPageIsRequested()
+            throws InterruptedException {
+        // Try to access a protected page
+        //driver.get("http://localhost:8080/journal"); // You can use this line if you have @SpringBootTest(webEnvironment = WebEnvironment.DEFINED_PORT) above.
+        driver.get("http://localhost:" + port + "/journal");
+
+
+        // Check that we get redirected to the login page
+        assertTrue(Objects.requireNonNull(driver.getCurrentUrl()).contains("/login"));
+
+
+    }
 
 
 
