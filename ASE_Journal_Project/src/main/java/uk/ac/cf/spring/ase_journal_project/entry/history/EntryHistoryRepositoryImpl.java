@@ -86,4 +86,24 @@ public class EntryHistoryRepositoryImpl implements EntryHistoryRepository {
 
         return results.isEmpty() ? null : results.get(0);
     }
+
+    public void update(Long id, Entry entry) {
+        String sql = """
+        UPDATE entry_history
+        SET title = ?, module = ?, week = ?, content = ?, questions = ?, date_created = ?, confidence = ?, deleted = ?
+        WHERE history_id = ?
+    """;
+
+        jdbcTemplate.update(sql,
+                entry.getTitle(),
+                entry.getModule().name(),
+                entry.getWeek().name(),
+                entry.getContent(),
+                entry.getQuestions(),
+                entry.getDateCreated(),
+                entry.getConfidence().name(),
+                entry.isDeleted(),
+                id);
+    }
+
 }

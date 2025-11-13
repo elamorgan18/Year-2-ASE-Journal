@@ -77,7 +77,14 @@ public class EntryServiceImpl implements EntryService {
 
     // delete an entry from the database
     public void deleteEntry(Long id) {
+
         entryRepository.delete(id);
+        // also soft delete all related history entries
+        List<Entry> historyEntries = entryHistoryRepository.findByEntryId(id);
+        for (Entry historyEntry : historyEntries) {
+            historyEntry.setDeleted(true);
+            entryHistoryRepository.update(historyEntry.getId(), historyEntry);
+        }
     }
 
 

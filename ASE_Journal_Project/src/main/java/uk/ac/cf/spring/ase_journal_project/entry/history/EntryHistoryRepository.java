@@ -13,4 +13,6 @@ public interface EntryHistoryRepository {
 
     Entry findHistoryByEntryId(Long historyId);
 
+    void update(Long id, Entry entry);
+
 }
