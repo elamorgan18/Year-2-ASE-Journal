@@ -2,16 +2,11 @@ package uk.ac.cf.spring.ase_journal_project.entry;
 
 import org.springframework.stereotype.Service;
 import uk.ac.cf.spring.ase_journal_project.entry.history.EntryHistoryRepository;
-import uk.ac.cf.spring.ase_journal_project.entry.history.EntryHistoryRepositoryImpl;
 import uk.ac.cf.spring.ase_journal_project.users.UserService;
-
 import java.time.LocalDateTime;
 import java.util.List;
-
 import java.time.LocalDate;
 import java.util.Comparator;
-import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 
@@ -52,10 +47,12 @@ public class EntryServiceImpl implements EntryService {
         return entryRepository.findAllByUserId(currentUserId);
     }
 
+
     //get an entry by the id
     public Entry getEntryById(Long id) {
         return entryRepository.findById(id);
     }
+
 
     // update entry but keep existing id
     public void updateEntry(Long id, Entry updatedEntry) {
@@ -77,10 +74,12 @@ public class EntryServiceImpl implements EntryService {
     public Entry getArchivedEntryByHistoryId(Long historyId) {
         return entryHistoryRepository.findHistoryByEntryId(historyId);
     }
+
     // delete an entry from the database
     public void deleteEntry(Long id) {
         entryRepository.delete(id);
     }
+
 
     //get all entries per module for each user
     public List<Entry> getEntriesByModuleForUser(ModuleEnum module) {
@@ -89,7 +88,7 @@ public class EntryServiceImpl implements EntryService {
     }
 
     public int getCurrentStreakForUser(Long userId) {
-        // Get all entries for the user, sorted by date descending
+        // get all entries for the user, sorted by date descending
         List<Entry> entries = entryRepository.findAllByUserId(userId).stream()
                 .sorted(Comparator.comparing(Entry::getDateCreated).reversed())
                 .collect(Collectors.toList());
@@ -105,20 +104,25 @@ public class EntryServiceImpl implements EntryService {
         for (Entry entry : entries) {
             LocalDate entryDate = entry.getDateCreated().toLocalDate();
 
-            // If entry is for the expected date → streak continues
+            // if entry is for the expected date, the streak continues
             if (entryDate.equals(expectedDate)) {
                 streak++;
-                expectedDate = expectedDate.minusDays(1); // look for previous day next
+                expectedDate = expectedDate.minusDays(1);
             }
-            // If entry is before the expected date → streak ends
+            // if entry is before the expected date, the streak ends
             else if (entryDate.isBefore(expectedDate)) {
                 break;
             }
-            // If entry is after expected date (future or same day multiple entries), skip
+            // if entry is after expected date (future or same day multiple entries), skip
         }
 
         return streak;
     }
+
+    public Entry getEntryByIdIncludingDeleted(Long id) {
+        return entryRepository.findByIdIncludingDeleted(id);
+    }
+
 
 
 }

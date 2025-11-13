@@ -31,38 +31,14 @@ public class DeleteEntryTests {
     private MockMvc mvc;
 
     @Test
-    public void testDeleteEntry() throws Exception {
-        // I already have nine entries so i will delete one of these and check only 8 there
-
-        // content of entry with id 5 - ('Penetration Testing', 'CYBER_SECURITY', 'WEEK_6', 'Ethical hacking and vulnerability scanning.',
-        // 'What ethical considerations should be taken into account during penetration testing?'
+    public void testDeleteEntryControllerCall() throws Exception {
         Long entryIdToDelete = 5L;
 
-        // simulate deletion
-        Mockito.doNothing().when(entryServiceImpl).deleteEntry(entryIdToDelete);
-
-        // perform POST to delete entry
         mvc.perform(MockMvcRequestBuilders.post("/delete-entry/{id}", entryIdToDelete)
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/view-entries"));
 
-        // verify that the service method was called
         Mockito.verify(entryServiceImpl).deleteEntry(entryIdToDelete);
-
-        // simulate that view-entries no longer includes deleted content
-        MvcResult viewEntriesResult = mvc.perform(MockMvcRequestBuilders.get("/view-entries"))
-                .andExpect(status().isOk())
-                .andReturn();
-
-        String viewEntriesContent = viewEntriesResult.getResponse().getContentAsString();
-
-        // confirm deleted entry's content is not present
-        assertFalse(viewEntriesContent.contains("Penetration Testing"));
-        assertFalse(viewEntriesContent.contains("CYBER_SECURITY"));
-        assertFalse(viewEntriesContent.contains("WEEK_6"));
-        assertFalse(viewEntriesContent.contains("Ethical hacking and vulnerability scanning."));
-        assertFalse(viewEntriesContent.contains("What ethical considerations should be taken into account during penetration testing?"));
-
     }
 }

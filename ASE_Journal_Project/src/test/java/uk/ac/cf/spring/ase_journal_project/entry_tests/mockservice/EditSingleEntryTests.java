@@ -41,11 +41,11 @@ public class EditSingleEntryTests {
 
         // original entry with week 4
         Entry originalEntry = new Entry(entryId, "Week Change Test", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_4,
-                "Original content", "Original questions", ConfidenceEnum.MEDIUM, 102L);
+                "Original content", "Original questions", ConfidenceEnum.MEDIUM, 102L, false);
 
         // updated entry with week 8
         Entry updatedEntry = new Entry(entryId, "Week Change Test", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_8,
-                "Original content", "Original questions", ConfidenceEnum.MEDIUM, 102L);
+                "Original content", "Original questions", ConfidenceEnum.MEDIUM, 102L, false);
 
         // simulate update
         Mockito.doNothing().when(entryServiceImpl).updateEntry(entryId, updatedEntry);
@@ -61,6 +61,9 @@ public class EditSingleEntryTests {
                         .param("content", updatedEntry.getContent())
                         .param("questions", updatedEntry.getQuestions())
                         .param("confidence", updatedEntry.getConfidence().name())
+                        .param("deleted", "false")
+
+
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/single-entry/" + entryId));

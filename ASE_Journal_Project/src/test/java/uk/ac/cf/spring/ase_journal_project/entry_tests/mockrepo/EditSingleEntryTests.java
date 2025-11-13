@@ -39,11 +39,11 @@ public class EditSingleEntryTests {
 
         // original entry
         Entry originalEntry = new Entry(entryId, "This is a Change Test", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_4,
-                "Original content", "Original questions", ConfidenceEnum.MEDIUM, 102L);
+                "Original content", "Original questions", ConfidenceEnum.MEDIUM, 102L, false);
 
         // updated entry - everything has changed
         Entry updatedEntry = new Entry(entryId, "This is the Updated version", ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_8,
-                "Updated content", "Updated questions", ConfidenceEnum.HIGH, 102L);
+                "Updated content", "Updated questions", ConfidenceEnum.HIGH, 102L, false);
 
         Mockito.doNothing().when(entryHistoryRepository).saveEntryHistory(Mockito.any());
 
@@ -86,7 +86,7 @@ public class EditSingleEntryTests {
     public void testUpdateEntryWithInvalidId() {
         Long invalidId = 999L;
         Entry updatedEntry = new Entry(invalidId, "Invalid Update", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_1,
-                "Content", "Questions", ConfidenceEnum.LOW, 102L);
+                "Content", "Questions", ConfidenceEnum.LOW, 102L, false);
 
         Mockito.when(entryRepositoryImpl.findById(invalidId)).thenReturn(null);
 

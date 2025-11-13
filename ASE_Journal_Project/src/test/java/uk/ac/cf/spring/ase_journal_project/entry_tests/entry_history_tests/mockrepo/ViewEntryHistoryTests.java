@@ -33,11 +33,11 @@ public class ViewEntryHistoryTests {
         List<Entry> mockHistory = new ArrayList<>();
         mockHistory.add(new Entry(
                 1L, "Old Title", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_1,
-                "Old Content", "Old Questions", ConfidenceEnum.MEDIUM, 1L
+                "Old Content", "Old Questions", ConfidenceEnum.MEDIUM, 1L, false
         ));
         mockHistory.add(new Entry(
                 1L, "Older Title", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_2,
-                "Older Content", "Older Questions", ConfidenceEnum.LOW, 1L
+                "Older Content", "Older Questions", ConfidenceEnum.LOW, 1L, false
         ));
 
         // Mock the repository response

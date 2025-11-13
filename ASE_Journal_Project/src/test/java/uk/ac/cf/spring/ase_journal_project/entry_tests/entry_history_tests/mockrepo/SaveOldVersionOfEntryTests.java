@@ -37,7 +37,8 @@ public class SaveOldVersionOfEntryTests {
                 "Old Content",
                 "Old Questions",
                 ConfidenceEnum.MEDIUM,
-                1L
+                1L,
+                false
         );
 
         Entry updatedEntry = new Entry(
@@ -48,7 +49,8 @@ public class SaveOldVersionOfEntryTests {
                 "Updated Content",
                 "Updated Questions",
                 ConfidenceEnum.HIGH,
-                1L
+                1L,
+                false
         );
 
         // Mock repository call to return the old entry

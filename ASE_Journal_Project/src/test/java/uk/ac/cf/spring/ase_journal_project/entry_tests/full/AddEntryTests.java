@@ -48,13 +48,6 @@ public class AddEntryTests {
 
     @Test
     public void shouldSaveEntryAndGoBackToJournalPage() throws Exception {
-//        mvc.perform(formLogin("/login")
-//                        .user("standard_user")
-//                        .password("user"))
-//                // Then login should succeed and redirect to /journal
-//                .andExpect(status().is3xxRedirection())
-//                .andExpect(redirectedUrl("/journal"))
-//                .andExpect(authenticated().withUsername("standard_user"));
 
         // Given I am on the /create-entry page
         mvc.perform(get("/create-entry")
@@ -70,7 +63,8 @@ public class AddEntryTests {
                         .param("week", "WEEK_2")
                         .param("content", "This is a test entry from integration test.")
                         .param("questions", "What is an integration tes?.")
-                        .param("confidence", "HIGH"))
+                        .param("confidence", "HIGH")
+                        .param("deleted", "false"))
 
 
                 // Then it redirects to the journal page

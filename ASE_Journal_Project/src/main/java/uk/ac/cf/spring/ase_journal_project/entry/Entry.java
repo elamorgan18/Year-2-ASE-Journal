@@ -48,8 +48,10 @@ public class Entry {
 
     private Long userId;
 
+    private boolean deleted;
+
     //Constructor
-    public Entry(Long id, String title, ModuleEnum module, WeekEnum week, String content, String questions, ConfidenceEnum confidence, Long userId) {
+    public Entry(Long id, String title, ModuleEnum module, WeekEnum week, String content, String questions, ConfidenceEnum confidence, Long userId, boolean deleted) {
         this.id = id;
         this.title = title;
         this.module = module;
@@ -58,6 +60,7 @@ public class Entry {
         this.questions = questions;
         this.confidence = confidence;
         this.userId = userId;
+        this.deleted = deleted;
     }
 
 

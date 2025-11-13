@@ -59,6 +59,7 @@ CREATE TABLE entry (
                        date_created DATETIME DEFAULT CURRENT_TIMESTAMP,
                        confidence VARCHAR(50),
                        user_id BIGINT NOT NULL,
+                       deleted BOOLEAN DEFAULT FALSE,
                        CONSTRAINT fk_entries_user FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
@@ -75,6 +76,7 @@ CREATE TABLE entry_history (
                                confidence VARCHAR(50),
                                user_id BIGINT NOT NULL,
                                archived_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                               deleted BOOLEAN DEFAULT FALSE,
                                CONSTRAINT fk_entry_history_user FOREIGN KEY (user_id) REFERENCES users(id),
                                CONSTRAINT fk_entry_history_entry FOREIGN KEY (entry_id) REFERENCES entry(id)
 );

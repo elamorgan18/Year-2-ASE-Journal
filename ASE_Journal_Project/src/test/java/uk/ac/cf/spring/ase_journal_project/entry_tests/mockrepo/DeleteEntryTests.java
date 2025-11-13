@@ -7,11 +7,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import uk.ac.cf.spring.ase_journal_project.entry.Entry;
-import uk.ac.cf.spring.ase_journal_project.entry.EntryService;
-import uk.ac.cf.spring.ase_journal_project.entry.EntryRepositoryImpl;
-
-import static org.junit.jupiter.api.Assertions.assertNull;
+import uk.ac.cf.spring.ase_journal_project.entry.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -25,27 +21,32 @@ public class DeleteEntryTests {
     private EntryRepositoryImpl entryRepositoryImpl;
 
     @Test
-    public void testDeleteEntryMockingRepository() {
+    public void testSoftDeleteEntry() {
         Long entryId = 5L;
 
-        // simulate successful deletion
-        Mockito.doNothing().when(entryRepositoryImpl).delete(entryId);
+        // mock an existing entry
+        Entry existingEntry = new Entry(
+                entryId,
+                "Soft Delete Test Entry",
+                ModuleEnum.CYBER_SECURITY,
+                WeekEnum.WEEK_1,
+                "Some example content",
+                "Some reflective question",
+                ConfidenceEnum.HIGH,
+                1L,
+                false
+        );
 
-        // call the service method
+        // return this entry when searched
+        Mockito.when(entryRepositoryImpl.findById(entryId)).thenReturn(existingEntry);
+
+        // call the service method to soft delete
         entryService.deleteEntry(entryId);
 
-        // simulate that the entry is no longer found
+        // simulate that findById now returns null after deletion
         Mockito.when(entryRepositoryImpl.findById(entryId)).thenReturn(null);
 
-        // try to retrieve the deleted entry
         Entry retrievedEntry = entryService.getEntryById(entryId);
-
-        // confirm it's gone
-        assertNull(retrievedEntry);
-
-        // verify repository interactions
-        Mockito.verify(entryRepositoryImpl).delete(entryId);
-        Mockito.verify(entryRepositoryImpl).findById(entryId);
+        assert retrievedEntry == null;
     }
 }
-

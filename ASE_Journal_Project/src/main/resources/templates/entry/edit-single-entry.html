@@ -15,7 +15,7 @@
     <div class="card-body">
       <h2 class="card-title mb-4 text-center">Edit Journal Entry</h2>
 
-      <form th:action="@{'/edit-entry/' + ${entry.id}}" th:object="${entry}" method="post" novalidate>
+      <form th:action="@{/edit-entry/{id} (id= ${entry.id})}" th:object="${entry}" method="post" novalidate>
 
         <!-- Title -->
         <div class="mb-3">
@@ -67,6 +67,9 @@
           </select>
           <div class="text-danger" th:if="${#fields.hasErrors('confidence')}" th:errors="*{confidence}"></div>
         </div>
+
+        <!-- Hidden deleted flag -->
+        <input type="hidden" th:field="*{deleted}">
 
         <!-- Buttons -->
         <div class="text-center">

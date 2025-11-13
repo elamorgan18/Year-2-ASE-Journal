@@ -41,7 +41,8 @@ public class AddEntryTests {
                 "I was taught not to trust Cookies on the trains wifi!",
                 "What is your favorite color?",
                 ConfidenceEnum.HIGH,
-                102L
+                102L,
+                false
         );
 
         entryService.addEntry(entry);

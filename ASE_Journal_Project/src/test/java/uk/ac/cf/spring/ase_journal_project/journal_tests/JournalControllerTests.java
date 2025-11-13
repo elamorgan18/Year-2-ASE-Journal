@@ -58,7 +58,8 @@ public class JournalControllerTests {
                 "This is a test entry content.",
                 "No questions.",
                 null,
-                102L
+                102L,
+                false
         );
 
         when(entryService.getEntriesByModuleForUser(ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA))

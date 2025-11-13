@@ -59,7 +59,8 @@ public class ViewEntryHistoryTests {
                 "Original content",
                 "Original questions",
                 ConfidenceEnum.MEDIUM,
-                userService.getCurrentUserId()
+                userService.getCurrentUserId(),
+                false
         );
         entryServiceImpl.addEntry(originalEntry);
 
@@ -72,7 +73,8 @@ public class ViewEntryHistoryTests {
                 "Updated content",
                 "Updated questions",
                 ConfidenceEnum.HIGH,
-                userService.getCurrentUserId()
+                userService.getCurrentUserId(),
+                false
         );
         entryServiceImpl.updateEntry(originalEntry.getId(), updatedEntry);
     }

@@ -1,8 +1,7 @@
 package uk.ac.cf.spring.ase_journal_project.entry;
 
-
 import java.util.List;
-import java.util.Map;
+
 
 public interface EntryService {
 
@@ -16,4 +15,5 @@ public interface EntryService {
     void deleteEntry(Long id);
     List<Entry> getEntriesByModuleForUser(ModuleEnum module);
     int getCurrentStreakForUser(Long userId);
+    Entry getEntryByIdIncludingDeleted(Long id);
 }

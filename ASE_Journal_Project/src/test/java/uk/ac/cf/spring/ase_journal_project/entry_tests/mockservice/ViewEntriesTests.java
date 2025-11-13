@@ -42,7 +42,7 @@ public class ViewEntriesTests {
         // mock entries
         List<Entry> mockEntries = new ArrayList<>();
         for (int i = 1; i <= 3; i++) {
-            Entry entry = new Entry((long) i,"Entry " + i, ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Content " + i, "Questions " + i, ConfidenceEnum.HIGH, 102L);
+            Entry entry = new Entry((long) i,"Entry " + i, ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_1, "Content " + i, "Questions " + i, ConfidenceEnum.HIGH, 102L, false);
             mockEntries.add(entry);
         }
 

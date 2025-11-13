@@ -63,7 +63,8 @@ public class SaveOldVersionOfEntryTests {
                 "Original content",
                 "Original questions",
                 ConfidenceEnum.MEDIUM,
-                userService.getCurrentUserId()
+                userService.getCurrentUserId(),
+                false
         );
         entryServiceImpl.addEntry(originalEntry);
     }
@@ -79,7 +80,8 @@ public class SaveOldVersionOfEntryTests {
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "Updated content")
                         .param("questions", "Updated questions")
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/single-entry/" + originalEntry.getId()));
 

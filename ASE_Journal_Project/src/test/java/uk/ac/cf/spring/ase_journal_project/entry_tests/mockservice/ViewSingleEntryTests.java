@@ -36,7 +36,7 @@ public class ViewSingleEntryTests {
     public void testViewSingleEntryMockingService() throws Exception {
 
         Entry entry = new Entry(10L, "Sql fixation", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_4,
-                "Sql fixation cool content", "Sql fixation interesting questions", ConfidenceEnum.HIGH, 102L);
+                "Sql fixation cool content", "Sql fixation interesting questions", ConfidenceEnum.HIGH, 102L, false);
 
         // expected id would be 10 since there are 9 in the database already
         Long expectedId = 10L;

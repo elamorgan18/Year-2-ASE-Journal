@@ -46,17 +46,17 @@ public class StreakIntegrationTests {
         // Create the entries with separated dates
         // Entry 1: Today
         Entry e1 = new Entry(null, "Test 1", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_1,
-                "Content 1", "Questions 1", ConfidenceEnum.HIGH, userId);
+                "Content 1", "Questions 1", ConfidenceEnum.HIGH, userId, false);
         e1.setDateCreated(baseTime); // Today at Noon
 
         // Entry 2: Yesterday
         Entry e2 = new Entry(null, "Test 2", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_1,
-                "Content 2", "Questions 2", ConfidenceEnum.HIGH, userId);
+                "Content 2", "Questions 2", ConfidenceEnum.HIGH, userId, false);
         e2.setDateCreated(baseTime.minusDays(1)); // Yesterday at Noon
 
         // Entry 3: Day before Yesterday
         Entry e3 = new Entry(null, "Test 3", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_1,
-                "Content 3", "Questions 3", ConfidenceEnum.HIGH, userId);
+                "Content 3", "Questions 3", ConfidenceEnum.HIGH, userId, false);
         e3.setDateCreated(baseTime.minusDays(2)); // Day before Yesterday at Noon
 
 

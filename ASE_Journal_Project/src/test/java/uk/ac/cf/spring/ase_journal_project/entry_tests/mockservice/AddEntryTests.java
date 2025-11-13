@@ -43,7 +43,8 @@ public class AddEntryTests {
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "I was taught not to trust Cookies on the train's wifi!")
                         .param("questions","What is your favourite cookie" )
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andDo(print())
                 .andExpect(status().is3xxRedirection())
                 .andReturn();
@@ -66,7 +67,8 @@ public class AddEntryTests {
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "I was taught not to trust Cookies on the train's wifi!")
                         .param("questions","What is your favourite cookie" )
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andDo(print())
                 .andExpect(status().isOk()) // form re-rendered
                 .andExpect(view().name("entry/create-entry")) // same view returned
@@ -87,7 +89,8 @@ public class AddEntryTests {
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "Valid content")
                         .param("questions", "Valid question")
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("entry/create-entry"))
                 .andReturn();
@@ -105,7 +108,8 @@ public class AddEntryTests {
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "Valid content")
                         .param("questions", "Valid question")
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("entry/create-entry"))
                 .andReturn();
@@ -121,7 +125,8 @@ public class AddEntryTests {
                         .param("module", ModuleEnum.CYBER_SECURITY.name())
                         .param("content", "Valid content")
                         .param("questions", "Valid question")
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("entry/create-entry"))
                 .andReturn();
@@ -140,7 +145,8 @@ public class AddEntryTests {
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "I was taught not to trust Cookies on the train's wifi!")
                         .param("questions","What is your favourite cookie" )
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andDo(print())
                 .andExpect(status().isOk()) // form re-rendered
                 .andExpect(view().name("entry/create-entry")) // same view returned
@@ -160,7 +166,8 @@ public class AddEntryTests {
                         .param("module", ModuleEnum.CYBER_SECURITY.name())
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("questions", "Valid question")
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("entry/create-entry"))
                 .andReturn();
@@ -178,7 +185,8 @@ public class AddEntryTests {
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "Hi")
                         .param("questions", "Valid question")
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("entry/create-entry"))
                 .andReturn();
@@ -197,7 +205,8 @@ public class AddEntryTests {
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", longContent)
                         .param("questions", "Valid question")
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("entry/create-entry"))
                 .andReturn();
@@ -214,7 +223,8 @@ public class AddEntryTests {
                         .param("module", ModuleEnum.CYBER_SECURITY.name())
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "Valid content")
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("entry/create-entry"))
                 .andReturn();
@@ -232,7 +242,8 @@ public class AddEntryTests {
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "Valid content")
                         .param("questions", "Hi")
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("entry/create-entry"))
                 .andReturn();
@@ -251,7 +262,8 @@ public class AddEntryTests {
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "Valid content")
                         .param("questions", longQuestions)
-                        .param("confidence", ConfidenceEnum.HIGH.name()))
+                        .param("confidence", ConfidenceEnum.HIGH.name())
+                        .param("deleted", "false"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("entry/create-entry"))
                 .andReturn();
@@ -268,7 +280,8 @@ public class AddEntryTests {
                         .param("module", ModuleEnum.CYBER_SECURITY.name())
                         .param("week", WeekEnum.WEEK_2.name())
                         .param("content", "Valid content")
-                        .param("questions", "Valid question"))
+                        .param("questions", "Valid question")
+                        .param("deleted", "false"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("entry/create-entry"))
                 .andReturn();

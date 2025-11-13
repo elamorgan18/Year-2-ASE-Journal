@@ -8,7 +8,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @Controller
 public class EntryController {
@@ -35,7 +34,7 @@ public class EntryController {
 
     @GetMapping("/create-entry")
     public String showCreateEntryForm(Model model) {
-        Entry entry = new Entry(1L,"", null, null, "", "", null, null);
+        Entry entry = new Entry(1L,"", null, null, "", "", null, null, false);
 
         model.addAttribute("entry", entry);
         model.addAttribute("modules", ModuleEnum.values());
@@ -75,17 +74,16 @@ public class EntryController {
         List<Entry> entryHistory = entryService.getEntryHistory(id);
         model.addAttribute("entryHistory", entryHistory);
         model.addAttribute("hasHistory", !entryHistory.isEmpty());
-
-        // Get the Referer to determine where the user came from
+        // get the Referer to determine where the user came from
         String referer = request.getHeader("Referer");
         String backLink = "/view-entries"; // default
 
-        // If the user came from /journal, remember that in the session
+        // if the user came from /journal, remember that in the session
         if (referer != null && referer.contains("/journal")) {
             request.getSession().setAttribute("lastPage", "/journal");
             backLink = "/journal";
         }
-        // If session remembers last page, use it
+        // if session remembers last page, use it
         else if (request.getSession().getAttribute("lastPage") != null) {
             backLink = (String) request.getSession().getAttribute("lastPage");
         }
@@ -116,7 +114,6 @@ public class EntryController {
         model.addAttribute("modules", ModuleEnum.values());
         model.addAttribute("weeks", WeekEnum.values());
         model.addAttribute("confidences", ConfidenceEnum.values());
-
         String referer = request.getHeader("Referer");
         String backLink = "/view-entries"; // default
 
@@ -127,7 +124,6 @@ public class EntryController {
         else if (request.getSession().getAttribute("lastPage") != null) {
             backLink = (String) request.getSession().getAttribute("lastPage");
         }
-
         model.addAttribute("backLink", backLink);
         return "entry/edit-single-entry";
     }
@@ -139,14 +135,13 @@ public class EntryController {
             @Valid @ModelAttribute("entry") Entry updatedEntry,
             BindingResult bindingResult,
             Model model) {
-
         if (bindingResult.hasErrors()) {
             model.addAttribute("modules", ModuleEnum.values());
             model.addAttribute("weeks", WeekEnum.values());
             model.addAttribute("confidences", ConfidenceEnum.values());
+            model.addAttribute("entry", updatedEntry);
             return "entry/edit-single-entry";
         }
-
         entryService.updateEntry(id, updatedEntry);
         return "redirect:/single-entry/" + id;
     }
@@ -155,16 +150,13 @@ public class EntryController {
     @PostMapping("/delete-entry/{id}")
     public String deleteEntry(@PathVariable Long id, HttpServletRequest request) {
         entryService.deleteEntry(id);
-
-        // Default redirect
+        // default redirect
         String redirectUrl = "/view-entries";
-
-        // If the user originally came from /journal, go back there
+        // if the user originally came from /journal, go back there
         Object lastPage = request.getSession().getAttribute("lastPage");
         if (lastPage != null && lastPage.equals("/journal")) {
             redirectUrl = "/journal";
         }
-
         return "redirect:" + redirectUrl;
     }
 

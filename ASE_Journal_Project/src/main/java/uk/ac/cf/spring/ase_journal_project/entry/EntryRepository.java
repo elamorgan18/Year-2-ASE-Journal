@@ -11,5 +11,6 @@ public interface EntryRepository {
     void delete(Long id);
     List<Entry> findAllByUserId(Long id);
     List<Entry> findAllByModuleAndUserId(ModuleEnum module, Long userId);
+    Entry findByIdIncludingDeleted(Long id);
 
 }

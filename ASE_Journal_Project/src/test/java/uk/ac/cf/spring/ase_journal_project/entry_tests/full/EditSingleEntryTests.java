@@ -59,6 +59,7 @@ public class EditSingleEntryTests {
                         .param("content", "Exploring Scrum and Kanban.")
                         .param("questions", "Which agile tool (Scrum or Kanban) do I prefer and why?")
                         .param("confidence", "MEDIUM")
+                        .param("deleted", "false")
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED))
                 .andDo(print())
                 .andExpect(status().is3xxRedirection())

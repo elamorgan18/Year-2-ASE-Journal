@@ -38,8 +38,8 @@ public class EntriesByModuleTests {
     @Test
     public void shouldReturnEntriesForCyberSecurity() throws Exception {
         List<Entry> mockEntries = List.of(
-                new Entry(1L, "Cyber Entry 1", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_1, "Cyber content 1", "Cyber questions 1", ConfidenceEnum.MEDIUM, 102L),
-                new Entry(2L, "Cyber Entry 2", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_2, "Cyber content 2", "Cyber questions 2", ConfidenceEnum.HIGH, 102L)
+                new Entry(1L, "Cyber Entry 1", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_1, "Cyber content 1", "Cyber questions 1", ConfidenceEnum.MEDIUM, 102L, false),
+                new Entry(2L, "Cyber Entry 2", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_2, "Cyber content 2", "Cyber questions 2", ConfidenceEnum.HIGH, 102L, false)
         );
 
         Mockito.when(entryService.getEntriesByModuleForUser(ModuleEnum.CYBER_SECURITY))
@@ -66,7 +66,7 @@ public class EntriesByModuleTests {
     @Test
     public void shouldReturnEntriesForAgileProjectManagement() throws Exception {
         List<Entry> mockEntries = List.of(
-                new Entry(1L, "Agile Entry 1", ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_3, "Agile content 1", "Agile questions 1", ConfidenceEnum.LOW, 102L)
+                new Entry(1L, "Agile Entry 1", ModuleEnum.AGILE_PROJECT_MANAGEMENT, WeekEnum.WEEK_3, "Agile content 1", "Agile questions 1", ConfidenceEnum.LOW, 102L, false)
         );
 
         Mockito.when(entryService.getEntriesByModuleForUser(ModuleEnum.AGILE_PROJECT_MANAGEMENT))
@@ -91,7 +91,7 @@ public class EntriesByModuleTests {
     @Test
     public void shouldReturnEntriesForCommercialApplicationsWithJava() throws Exception {
         List<Entry> mockEntries = List.of(
-                new Entry(1L, "SEP Entry 1", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_4, "SEP content 1", "SEP questions 1", ConfidenceEnum.HIGH, 102L)
+                new Entry(1L, "SEP Entry 1", ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA, WeekEnum.WEEK_4, "SEP content 1", "SEP questions 1", ConfidenceEnum.HIGH, 102L, false)
         );
 
         Mockito.when(entryService.getEntriesByModuleForUser(ModuleEnum.COMMERCIAL_APPLICATIONS_WITH_JAVA))

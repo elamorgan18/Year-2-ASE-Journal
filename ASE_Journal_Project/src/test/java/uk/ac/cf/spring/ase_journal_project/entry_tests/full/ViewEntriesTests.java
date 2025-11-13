@@ -81,7 +81,8 @@ public class ViewEntriesTests {
                         .param("week", "WEEK_1")
                         .param("content", "Testing entry creation via integration test.")
                         .param("questions", "Did the test pass?")
-                        .param("confidence", "HIGH"))
+                        .param("confidence", "HIGH")
+                        .param("deleted", "false"))
                 .andDo(print())
                 .andExpect(status().is3xxRedirection())
                 .andReturn();

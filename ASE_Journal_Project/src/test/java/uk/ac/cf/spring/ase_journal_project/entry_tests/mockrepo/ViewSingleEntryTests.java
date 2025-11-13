@@ -32,7 +32,7 @@ public class ViewSingleEntryTests {
         // expected id for new entry would be 10 since there are 9 in there already
         Long expectedId = 10L;
         Entry entry = new Entry(expectedId, "Sql fixation", ModuleEnum.CYBER_SECURITY, WeekEnum.WEEK_4,
-                "Sql fixation cool content", "Sql fixation interesting questions", ConfidenceEnum.HIGH, 102L);
+                "Sql fixation cool content", "Sql fixation interesting questions", ConfidenceEnum.HIGH, 102L, false);
 
         Mockito.when(entryRepositoryImpl.findById(expectedId)).thenReturn(entry);
 

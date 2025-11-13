@@ -122,7 +122,8 @@ public class EntriesByModuleTests {
                         .param("week", "WEEK_5")
                         .param("content", "Testing full creation and filtering for Cyber Security.")
                         .param("questions", "Does it appear only under Cyber Security?")
-                        .param("confidence", "HIGH"))
+                        .param("confidence", "HIGH")
+                        .param("deleted", "false"))
                 .andDo(print())
                 .andExpect(status().is3xxRedirection());
 

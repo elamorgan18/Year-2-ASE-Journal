@@ -10,9 +10,12 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import uk.ac.cf.spring.ase_journal_project.entry.Entry;
+import uk.ac.cf.spring.ase_journal_project.entry.EntryService;
 
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -23,6 +26,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 @WithMockUser(username = "standard_user", roles = "USER")
 public class DeleteEntryTests {
+
+    @Autowired
+    private EntryService entryService;
 
 
     @Autowired
@@ -63,6 +69,11 @@ public class DeleteEntryTests {
 
         String content = resultAfterDelete.getResponse().getContentAsString();
         assertFalse(content.contains("Penetration Testing"));
+
+        // verify that the entry in the database has deleted = true
+        Entry deletedEntry = entryService.getEntryByIdIncludingDeleted(entryId);
+        assertTrue(deletedEntry.isDeleted(), "Entry should be marked as deleted in the database");
+
 
     }
 }
