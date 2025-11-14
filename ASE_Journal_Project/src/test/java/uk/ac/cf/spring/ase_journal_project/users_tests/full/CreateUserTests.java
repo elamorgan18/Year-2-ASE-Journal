@@ -9,7 +9,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import uk.ac.cf.spring.ase_journal_project.users.User;
-import uk.ac.cf.spring.ase_journal_project.users.UserRepositoryImpl;
 
 import java.util.List;
 

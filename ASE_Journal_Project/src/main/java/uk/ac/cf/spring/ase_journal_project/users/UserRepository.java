@@ -1,18 +1,30 @@
 package uk.ac.cf.spring.ase_journal_project.users;
 
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
 import java.util.List;
 
-public interface UserRepository {
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
 
-    void save(User user);
+    Optional<User> findByUsername(String username);
 
-    void saveRole(String username, String role);
+    @Query("SELECT DISTINCT u FROM User u JOIN u.roles r WHERE r.name <> 'ROLE_ADMIN' ORDER BY u.id ASC")
+    List<User> findAllNonAdminUsers(); // replaces findAllUsers()
 
-    void disableUser(Long id);
-
-    void enableUser(Long id);
-
-    List<User> findAllUsers();
-
-    Long findIdByUsername(String username);
+//    @Modifying
+//    @Transactional
+//    @Query("UPDATE User u SET u.enabled = false WHERE u.id = :id")
+//    void disableUser(Long id);
+//
+//    @Modifying
+//    @Transactional
+//    @Query("UPDATE User u SET u.enabled = true WHERE u.id = :id")
+//    void enableUser(Long id);
 }

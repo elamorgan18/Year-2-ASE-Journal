@@ -39,9 +39,13 @@ dependencies {
     implementation 'jakarta.validation:jakarta.validation-api'
 
 
-//   Selenium test
+    // Selenium test
     testImplementation 'org.seleniumhq.selenium:selenium-java:4.24.0'
     testImplementation 'io.github.bonigarcia:webdrivermanager:5.8.0'
+
+    // JPA
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
 
 }
 
