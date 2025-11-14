@@ -1,4 +1,4 @@
-USE journal;
+-- USE journal;
 
 DROP TRIGGER IF EXISTS before_entry_update;
 DROP TABLE IF EXISTS entry_history;

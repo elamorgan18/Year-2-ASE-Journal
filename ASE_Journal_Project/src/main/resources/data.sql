@@ -1,4 +1,4 @@
-USE journal;
+-- USE journal;
 
 DELETE FROM entry;
 DELETE FROM users_roles;
@@ -15,11 +15,11 @@ INSERT INTO roles (id, name) VALUES (2, 'ROLE_ADMIN');
 -- 'user' hash:    $2a$12$J1s9zHrJiu9VKV8J7FFXJ.U0ArVGE.9h3R94.a0OGx7a7ast0bcYi
 
 INSERT INTO users (id, username, password, full_name, email, enabled) VALUES
-    (101, 'admin_user', '$2a$12$zKMHlbOC7UXOLCdq5ZibC.ANCzcxgpoGbode97Dc2Fi1zakG2fP6O', 'Super Administrator', "superadmin@google.com", TRUE);
+    (101, 'admin_user', '$2a$12$zKMHlbOC7UXOLCdq5ZibC.ANCzcxgpoGbode97Dc2Fi1zakG2fP6O', 'Super Administrator', 'superadmin@google.com', TRUE);
 
 
 INSERT INTO users (id, username, password, full_name, email, enabled) VALUES
-    (102, 'standard_user', '$2a$12$J1s9zHrJiu9VKV8J7FFXJ.U0ArVGE.9h3R94.a0OGx7a7ast0bcYi', 'Standard Application User', "standarduser@yahoo.com", TRUE);
+    (102, 'standard_user', '$2a$12$J1s9zHrJiu9VKV8J7FFXJ.U0ArVGE.9h3R94.a0OGx7a7ast0bcYi', 'Standard Application User', 'standarduser@yahoo.com', TRUE);
 
 
 -- Assign roles to users
