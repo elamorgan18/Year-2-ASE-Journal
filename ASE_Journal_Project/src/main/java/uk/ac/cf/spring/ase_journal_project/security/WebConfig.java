@@ -13,7 +13,6 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addViewController("/login").setViewName("journal/login");
         registry.addViewController("/access-denied").setViewName("error/403");
 
-
     }
 
 }

@@ -98,7 +98,7 @@ public class EntryServiceImpl implements EntryService {
         // get all entries for the user, sorted by date descending
         List<Entry> entries = entryRepository.findAllByUserId(userId).stream()
                 .sorted(Comparator.comparing(Entry::getDateCreated).reversed())
-                .collect(Collectors.toList());
+                .toList();
 
         if (entries.isEmpty()) {
             return 0;
